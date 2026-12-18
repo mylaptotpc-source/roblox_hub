@@ -913,7 +913,7 @@
       reviewOverlay.classList.add('open');
       reviewOverlay.setAttribute('aria-hidden','false');
       try{
-        const res = await fetch('/api/reviews?game='+encodeURIComponent(gameName),{cache:'no-store'});
+        const res = await fetch(API_BASE + '/api/reviews?game='+encodeURIComponent(gameName),{cache:'no-store'});
         const data = await res.json();
         if(!res.ok) throw new Error(data.error||'خطا');
         const items = Array.isArray(data.reviews)?data.reviews:[];
