@@ -1713,7 +1713,7 @@ body.arcade-mode .account-area,body.arcade-mode #contact{display:none!important}
         <p class="account-subtitle">ورود امن با شماره موبایل و کد یک‌بارمصرف</p>
 
         <div id="authPhoneStep">
-          <label class="field"><span>شماره موبایل</span><input id="authPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="مثلاً 09123456789" maxlength="16"></label>
+          <label class="field"><span>شماره موبایل</span><input id="authPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="مثلاً ‎+989123456789" maxlength="16"></label>
           <button class="btn btn-primary account-submit" id="requestOtp" type="button">ارسال کد تأیید</button>
           <p class="account-note">شماره تلفن در پروفایل عمومی یا دیدگاه‌ها نمایش داده نمی‌شود.</p>
         </div>
@@ -2518,6 +2518,10 @@ const gameCoverArt = {"Steal An Egg":"data:image/webp;base64,UklGRjqaAABXRUJQVlA
     }
     function setBest(key, val) {
       try { localStorage.setItem('miniBest_' + key, String(val)); } catch (_) {}
+      const token = window.__hubAuthToken;
+      if (token && typeof API_BASE === 'string') {
+        fetch(API_BASE + '/api/me/scores', {method:'POST', headers:{'Content-Type':'application/json', Authorization:'Bearer ' + token}, body:JSON.stringify({game:key,bestScore:Math.floor(Number(val)||0)}), cache:'no-store'}).catch(()=>{});
+      }
     }
     function updateScoreUI() {
       miniScoreEl.textContent = score;
@@ -3696,6 +3700,8 @@ const gameCoverArt = {"Steal An Egg":"data:image/webp;base64,UklGRjqaAABXRUJQVlA
   const overlay = $('accountOverlay');
   if (!overlay || !API) return;
   let accessToken = null, currentProfile = null, chosenAvatar = '🧊', phoneForOtp = '';
+  try { accessToken = sessionStorage.getItem('robloxHubAccessToken') || null; } catch (_) {}
+  window.__hubAuthToken = accessToken;
   const message = (value, bad=false) => { $('accountMessage').textContent = value || ''; $('accountMessage').style.color = bad ? '#f3f7fc' : '#4b9cff'; };
   const showStep = id => ['authPhoneStep','authOtpStep','profileStep','accountDashboard'].forEach(x => { $(x).hidden = x !== id; });
   const open = () => { overlay.classList.add('open'); overlay.setAttribute('aria-hidden','false'); message(''); if(accessToken) loadAccount(); else showStep('authPhoneStep'); };
@@ -3719,8 +3725,8 @@ const gameCoverArt = {"Steal An Egg":"data:image/webp;base64,UklGRjqaAABXRUJQVlA
     return data;
   }
   $('requestOtp').addEventListener('click',async()=>{
-    const phone=$('authPhone').value.trim().replace(/[\\s()-]/g,'');
-    if(!/^\\+?[0-9]{10,15}$/.test(phone)){message('شماره موبایل معتبر وارد کن.',true);return;}
+    const phone=$('authPhone').value.trim().replace(/[\s()-]/g,'');
+    if(!/^\+[1-9][0-9]{9,14}$/.test(phone)){message('شماره را همراه با پیش‌شماره کشور وارد کن؛ مثل ‎+989123456789.',true);return;}
     $('requestOtp').disabled=true;message('در حال ارسال کد…');
     try{await api('/api/auth/otp/request',{method:'POST',body:JSON.stringify({phone})});phoneForOtp=phone;showStep('authOtpStep');message('اگر شماره قابل تأیید باشد، کد یک‌بارمصرف ارسال می‌شود.');}
     catch(e){message(e.message,true);}
@@ -3734,7 +3740,7 @@ const gameCoverArt = {"Steal An Egg":"data:image/webp;base64,UklGRjqaAABXRUJQVlA
     try{
       const data=await api('/api/auth/otp/verify',{method:'POST',body:JSON.stringify({phone:phoneForOtp,code})});
       if(!data.accessToken)throw new Error('پاسخ امن ورود از سرور دریافت نشد.');
-      accessToken=data.accessToken;window.__hubAuthToken=accessToken;currentProfile=data.profile||null;window.__hubProfile=currentProfile;
+      accessToken=data.accessToken;try{sessionStorage.setItem('robloxHubAccessToken',accessToken);}catch(_){}window.__hubAuthToken=accessToken;currentProfile=data.profile||null;window.__hubProfile=currentProfile;
       if(currentProfile) await loadAccount(); else showStep('profileStep');
     }catch(e){message(e.message,true);}
     finally{$('verifyOtp').disabled=false;}
@@ -3752,6 +3758,7 @@ const gameCoverArt = {"Steal An Egg":"data:image/webp;base64,UklGRjqaAABXRUJQVlA
       const data=await api('/api/me');
       currentProfile=data.profile||data;window.__hubProfile=currentProfile;
       const p=currentProfile;
+      if(!p.displayName){showStep('profileStep');return;}
       $('profileName').textContent=p.displayName||'Player';
       $('profileAvatar').textContent=p.avatar||'🧊';
       $('navAvatar').textContent=p.avatar||'◉';
@@ -3773,11 +3780,11 @@ const gameCoverArt = {"Steal An Egg":"data:image/webp;base64,UklGRjqaAABXRUJQVlA
     $('avatarChoices').querySelectorAll('.avatar-choice').forEach(x=>x.classList.toggle('selected',x.dataset.avatar===chosenAvatar));
     showStep('profileStep');
   });
-  // Restore an authenticated session from a server-managed HttpOnly refresh cookie when supported.
-  (async()=>{try{const session=await api('/api/auth/session',{method:'POST',body:'{}'});if(session.accessToken){accessToken=session.accessToken;window.__hubAuthToken=accessToken;currentProfile=session.profile||null;window.__hubProfile=currentProfile;await loadAccount();}}catch(_){/* signed-out state is the safe default */}})();
+  // Restore the short-lived bearer session saved in this browser tab.
+  (async()=>{if(!accessToken)return;try{const session=await api('/api/auth/session',{method:'POST',body:'{}'});if(session.accessToken){accessToken=session.accessToken;window.__hubAuthToken=accessToken;currentProfile=session.profile||null;window.__hubProfile=currentProfile;await loadAccount();}}catch(_){accessToken=null;window.__hubAuthToken=null;try{sessionStorage.removeItem('robloxHubAccessToken');}catch(__){}}})();
   $('logoutAccount').addEventListener('click',async()=>{
     try{await api('/api/auth/logout',{method:'POST',body:'{}'});}catch(_){}
-    accessToken=null;currentProfile=null;window.__hubAuthToken=null;window.__hubProfile=null;phoneForOtp='';showStep('authPhoneStep');message('از حساب خارج شدی.');
+    accessToken=null;try{sessionStorage.removeItem('robloxHubAccessToken');}catch(_){}currentProfile=null;window.__hubAuthToken=null;window.__hubProfile=null;phoneForOtp='';showStep('authPhoneStep');message('از حساب خارج شدی.');
   });
   // Comments and reviews are account-bound. The API must enforce this server-side.
   const commentForm=$('commentForm'), reviewForm=$('reviewForm');
