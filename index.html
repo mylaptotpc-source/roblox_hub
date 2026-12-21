@@ -1710,18 +1710,14 @@ body.arcade-mode .account-area,body.arcade-mode #contact{display:none!important}
         <button class="mini-close" id="accountClose" type="button" aria-label="بستن">×</button>
         <div class="account-brand">ROBLOX HUB <span>ACCOUNT</span></div>
         <h2 id="accountTitle">حساب بازیکن</h2>
-        <p class="account-subtitle">ورود امن با شماره موبایل و کد یک‌بارمصرف</p>
+        <p class="account-subtitle">ورود یا ساخت حساب با نام کاربری و رمز عبور</p>
 
-        <div id="authPhoneStep">
-          <label class="field"><span>شماره موبایل</span><input id="authPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="مثلاً ‎+989123456789" maxlength="16"></label>
-          <button class="btn btn-primary account-submit" id="requestOtp" type="button">ارسال کد تأیید</button>
-          <p class="account-note">شماره تلفن در پروفایل عمومی یا دیدگاه‌ها نمایش داده نمی‌شود.</p>
-        </div>
-
-        <div id="authOtpStep" hidden>
-          <label class="field"><span>کد یک‌بارمصرف</span><input id="authOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="کد پیامک‌شده"></label>
-          <button class="btn btn-primary account-submit" id="verifyOtp" type="button">تأیید و ورود</button>
-          <button class="account-text-button" id="backToPhone" type="button">اصلاح شماره موبایل</button>
+        <div id="authLoginStep">
+          <label class="field"><span>نام کاربری</span><input id="authUsername" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="مثلاً Player_123"></label>
+          <label class="field"><span>رمز عبور</span><input id="authPassword" type="password" autocomplete="current-password" maxlength="128" placeholder="حداقل ۱۲ نویسه"></label>
+          <button class="btn btn-primary account-submit" id="authSubmit" type="button">ورود به حساب</button>
+          <button class="account-text-button" id="authModeToggle" type="button">حساب نداری؟ ساخت حساب جدید</button>
+          <p class="account-note">نام کاربری فقط شامل حروف انگلیسی، عدد و زیرخط باشد. رمز عبور را با کسی به اشتراک نگذار.</p>
         </div>
 
         <div id="profileStep" hidden>
@@ -3699,12 +3695,12 @@ const gameCoverArt = {"Steal An Egg":"data:image/webp;base64,UklGRjqaAABXRUJQVlA
   const $ = id => document.getElementById(id);
   const overlay = $('accountOverlay');
   if (!overlay || !API) return;
-  let accessToken = null, currentProfile = null, chosenAvatar = '🧊', phoneForOtp = '';
+  let accessToken = null, currentProfile = null, chosenAvatar = '🧊', authMode = 'login';
   try { accessToken = sessionStorage.getItem('robloxHubAccessToken') || null; } catch (_) {}
   window.__hubAuthToken = accessToken;
   const message = (value, bad=false) => { $('accountMessage').textContent = value || ''; $('accountMessage').style.color = bad ? '#f3f7fc' : '#4b9cff'; };
-  const showStep = id => ['authPhoneStep','authOtpStep','profileStep','accountDashboard'].forEach(x => { $(x).hidden = x !== id; });
-  const open = () => { overlay.classList.add('open'); overlay.setAttribute('aria-hidden','false'); message(''); if(accessToken) loadAccount(); else showStep('authPhoneStep'); };
+  const showStep = id => ['authLoginStep','profileStep','accountDashboard'].forEach(x => { $(x).hidden = x !== id; });
+  const open = () => { overlay.classList.add('open'); overlay.setAttribute('aria-hidden','false'); message(''); if(accessToken) loadAccount(); else { setAuthMode('login'); showStep('authLoginStep'); } };
   const close = () => { overlay.classList.remove('open'); overlay.setAttribute('aria-hidden','true'); };
   $('accountOpen').addEventListener('click',open);
   $('accountOpenInline').addEventListener('click',open);
@@ -3724,26 +3720,31 @@ const gameCoverArt = {"Steal An Egg":"data:image/webp;base64,UklGRjqaAABXRUJQVlA
     if(!res.ok) throw new Error(data.message||data.error||'درخواست انجام نشد. دوباره تلاش کن.');
     return data;
   }
-  $('requestOtp').addEventListener('click',async()=>{
-    const phone=$('authPhone').value.trim().replace(/[\s()-]/g,'');
-    if(!/^\+[1-9][0-9]{9,14}$/.test(phone)){message('شماره را همراه با پیش‌شماره کشور وارد کن؛ مثل ‎+989123456789.',true);return;}
-    $('requestOtp').disabled=true;message('در حال ارسال کد…');
-    try{await api('/api/auth/otp/request',{method:'POST',body:JSON.stringify({phone})});phoneForOtp=phone;showStep('authOtpStep');message('اگر شماره قابل تأیید باشد، کد یک‌بارمصرف ارسال می‌شود.');}
-    catch(e){message(e.message,true);}
-    finally{$('requestOtp').disabled=false;}
-  });
-  $('backToPhone').addEventListener('click',()=>{showStep('authPhoneStep');message('');});
-  $('verifyOtp').addEventListener('click',async()=>{
-    const code=$('authOtp').value.trim();
-    if(!/^[0-9]{4,8}$/.test(code)){message('کد تأیید را درست وارد کن.',true);return;}
-    $('verifyOtp').disabled=true;message('در حال بررسی کد…');
+  function setAuthMode(mode){
+    authMode=mode;
+    $('authSubmit').textContent=mode==='register'?'ساخت حساب':'ورود به حساب';
+    $('authModeToggle').textContent=mode==='register'?'قبلاً حساب ساختی؟ ورود':'حساب نداری؟ ساخت حساب جدید';
+    $('authPassword').setAttribute('autocomplete',mode==='register'?'new-password':'current-password');
+    message(mode==='register'?'برای ساخت حساب، نام کاربری و رمز عبور تازه وارد کن.':'نام کاربری و رمز عبورت را وارد کن.');
+  }
+  $('authModeToggle').addEventListener('click',()=>setAuthMode(authMode==='login'?'register':'login'));
+  $('authSubmit').addEventListener('click',async()=>{
+    const username=$('authUsername').value.trim().toLowerCase();
+    const password=$('authPassword').value;
+    if(!/^[a-z0-9_]{3,20}$/.test(username)){message('نام کاربری باید ۳ تا ۲۰ نویسه و فقط شامل حروف انگلیسی، عدد یا زیرخط باشد.',true);return;}
+    if(authMode==='register' && [...password].length<12){message('رمز عبور باید حداقل ۱۲ نویسه داشته باشد.',true);return;}
+    if(!password || new TextEncoder().encode(password).length>128){message('رمز عبور معتبر نیست.',true);return;}
+    $('authSubmit').disabled=true;message(authMode==='register'?'در حال ساخت حساب امن…':'در حال ورود…');
     try{
-      const data=await api('/api/auth/otp/verify',{method:'POST',body:JSON.stringify({phone:phoneForOtp,code})});
-      if(!data.accessToken)throw new Error('پاسخ امن ورود از سرور دریافت نشد.');
-      accessToken=data.accessToken;try{sessionStorage.setItem('robloxHubAccessToken',accessToken);}catch(_){}window.__hubAuthToken=accessToken;currentProfile=data.profile||null;window.__hubProfile=currentProfile;
+      const path=authMode==='register'?'/api/auth/register':'/api/auth/login';
+      const data=await api(path,{method:'POST',body:JSON.stringify({username,password})});
+      if(!data.accessToken)throw new Error('پاسخ ورود از سرور معتبر نیست.');
+      accessToken=data.accessToken;try{sessionStorage.setItem('robloxHubAccessToken',accessToken);}catch(_){}
+      window.__hubAuthToken=accessToken;currentProfile=data.profile||null;window.__hubProfile=currentProfile;
+      $('authPassword').value='';
       if(currentProfile) await loadAccount(); else showStep('profileStep');
     }catch(e){message(e.message,true);}
-    finally{$('verifyOtp').disabled=false;}
+    finally{$('authSubmit').disabled=false;}
   });
   $('saveProfile').addEventListener('click',async()=>{
     const displayName=$('profileDisplayName').value.trim();
