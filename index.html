@@ -4022,5 +4022,67 @@ const gameCoverArt = {"Steal An Egg":"data:image/webp;base64,UklGRjqaAABXRUJQVlA
 })();
 </script>
 
+
+<style>
+#rh-community{direction:rtl;background:#0b1020;color:#eef2ff;padding:28px 18px;margin:32px auto;border:1px solid #26314f;border-radius:22px;max-width:1180px;font-family:inherit}
+#rh-community *{box-sizing:border-box}#rh-community h2,#rh-community h3{margin:0 0 12px}
+.rh-muted{color:#9aa8c7}.rh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.rh-card{background:#121a30;border:1px solid #2a3656;border-radius:16px;padding:16px;margin:12px 0}
+.rh-input,#rh-community textarea{width:100%;background:#090f1f;border:1px solid #344365;border-radius:10px;padding:12px;color:#fff;margin:7px 0;font:inherit}
+.rh-btn{background:#7657ef;color:#fff;border:0;border-radius:10px;padding:11px 16px;cursor:pointer;font:inherit}.rh-btn.secondary{background:#273553}
+.rh-avatars{display:flex;gap:10px;flex-wrap:wrap}.rh-avatar{width:64px;height:64px;border:3px solid transparent;border-radius:50%;object-fit:cover;cursor:pointer}.rh-avatar.selected{border-color:#a78bfa}
+.rh-post{border-bottom:1px solid #2a3656;padding:14px 0}.rh-posthead{display:flex;align-items:center;gap:10px}.rh-posthead img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.rh-hidden{display:none!important}
+</style>
+<section id="rh-community">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div><h2>🎮 جامعه گیمرهای Roblox Hub</h2><div class="rh-muted">پروفایل بساز، بازی محبوبت را معرفی کن و با گیمرها گفتگو کن.</div></div>
+    <span class="rh-muted">بدون ایمیل و رمز عبور</span>
+  </div>
+  <div id="rh-create" class="rh-card">
+    <h3>ساخت پروفایل رایگان</h3>
+    <p class="rh-muted">یک نام کاربری انتخاب کن و تصویر دلخواهت را بردار.</p>
+    <input id="rh-username" class="rh-input" maxlength="20" placeholder="نام کاربری (۳ تا ۲۰ حرف انگلیسی)">
+    <div class="rh-avatars" id="rh-avatar-choices">
+      <img class="rh-avatar selected" data-avatar="https://images.unsplash.com/photo-1535713875002-d1d0cf377798?w=160&h=160&fit=crop&crop=faces" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377798?w=160&h=160&fit=crop&crop=faces">
+      <img class="rh-avatar" data-avatar="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=160&h=160&fit=crop&crop=faces" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=160&h=160&fit=crop&crop=faces">
+      <img class="rh-avatar" data-avatar="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=160&h=160&fit=crop&crop=faces" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=160&h=160&fit=crop&crop=faces">
+      <img class="rh-avatar" data-avatar="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=160&h=160&fit=crop&crop=faces" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=160&h=160&fit=crop&crop=faces">
+      <img class="rh-avatar" data-avatar="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=160&h=160&fit=crop&crop=faces" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=160&h=160&fit=crop&crop=faces">
+      <img class="rh-avatar" data-avatar="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=160&h=160&fit=crop&crop=faces" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=160&h=160&fit=crop&crop=faces">
+    </div>
+    <button id="rh-create-btn" class="rh-btn">ساخت پروفایل</button><div id="rh-create-msg" class="rh-muted" aria-live="polite"></div>
+  </div>
+  <div id="rh-profile" class="rh-card rh-hidden">
+    <div class="rh-grid">
+      <div><div style="display:flex;align-items:center;gap:12px"><img id="rh-my-avatar" class="rh-avatar" alt="تصویر پروفایل"><div><h3 id="rh-my-name"></h3><div id="rh-joined" class="rh-muted"></div></div></div>
+        <label class="rh-muted">درباره من</label><textarea id="rh-bio" maxlength="180" rows="2" placeholder="چند خط درباره خودت..."></textarea>
+        <label class="rh-muted">بازی‌های موردعلاقه (با کاما جدا کن)</label><input id="rh-favorites" class="rh-input" placeholder="مثلاً Brookhaven, Blox Fruits">
+        <button id="rh-save" class="rh-btn secondary">ذخیره پروفایل</button>
+      </div>
+      <div><h3>ارسال پست</h3><textarea id="rh-post-body" rows="4" maxlength="600" placeholder="چه چیزی می‌خواهی با جامعه به اشتراک بگذاری؟"></textarea><button id="rh-post-btn" class="rh-btn">انتشار پست</button><p class="rh-muted" id="rh-action-msg"></p></div>
+    </div>
+  </div>
+  <div class="rh-card"><h3>آخرین پست‌های جامعه</h3><div id="rh-feed" class="rh-muted">در حال بارگذاری...</div></div>
+  <details class="rh-card"><summary>آمار مدیر سایت</summary><p class="rh-muted">برای مشاهده آمار، کلید ADMIN_KEY تنظیم‌شده در Cloudflare Worker را وارد کن.</p><input id="rh-admin-key" type="password" class="rh-input" placeholder="کلید مدیریت"><button id="rh-admin-btn" class="rh-btn secondary">نمایش آمار</button><pre id="rh-admin-result" class="rh-muted"></pre></details>
+</section>
+<script>
+(()=> {
+ const $=id=>document.getElementById(id), API='/api/community';
+ let token=localStorage.getItem('rhCommunityToken')||'', avatar=$('rh-avatar-choices').querySelector('[data-avatar]').dataset.avatar;
+ const headers=()=>({'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})});
+ async function call(path,opts={}){const r=await fetch(API+path,{...opts,headers:{...headers(),...(opts.headers||{})},cache:'no-store'});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.message||'خطا در ارتباط با سرور');return d;}
+ $('rh-avatar-choices').addEventListener('click',e=>{const a=e.target.closest('[data-avatar]');if(!a)return;avatar=a.dataset.avatar;$('rh-avatar-choices').querySelectorAll('.rh-avatar').forEach(x=>x.classList.toggle('selected',x===a));});
+ function showProfile(p){$('rh-create').classList.add('rh-hidden');$('rh-profile').classList.remove('rh-hidden');$('rh-my-name').textContent='@'+p.username;$('rh-my-avatar').src=p.avatarUrl;$('rh-bio').value=p.bio||'';$('rh-favorites').value=(p.favorites||[]).join(', ');$('rh-joined').textContent='عضویت: '+(p.createdAt||'');}
+ async function restore(){if(!token)return;try{const d=await call('/profile');showProfile(d.profile);}catch(e){token='';localStorage.removeItem('rhCommunityToken');}}
+ $('rh-create-btn').onclick=async()=>{const username=$('rh-username').value.trim();$('rh-create-msg').textContent='در حال ساخت...';try{const d=await call('/profile',{method:'POST',body:JSON.stringify({username,avatarUrl:avatar})});token=d.token;localStorage.setItem('rhCommunityToken',token);showProfile(d.profile);$('rh-create-msg').textContent='پروفایل ساخته شد.';}catch(e){$('rh-create-msg').textContent=e.message;}};
+ $('rh-save').onclick=async()=>{try{await call('/profile',{method:'PUT',body:JSON.stringify({bio:$('rh-bio').value,favorites:$('rh-favorites').value.split(',').map(x=>x.trim()).filter(Boolean)})});$('rh-action-msg').textContent='پروفایل ذخیره شد.';}catch(e){$('rh-action-msg').textContent=e.message;}};
+ async function feed(){try{const d=await call('/posts');$('rh-feed').innerHTML='';if(!d.posts.length){$('rh-feed').textContent='هنوز پستی منتشر نشده است.';return;}d.posts.forEach(p=>{const el=document.createElement('article');el.className='rh-post';const head=document.createElement('div');head.className='rh-posthead';const img=document.createElement('img');img.src=p.avatar_url;img.alt='';const b=document.createElement('strong');b.textContent='@'+p.username;head.append(img,b);const body=document.createElement('p');body.textContent=p.body;const like=document.createElement('button');like.className='rh-btn secondary';like.textContent='♥ '+p.likes;like.onclick=async()=>{try{await call('/like',{method:'POST',body:JSON.stringify({postId:p.id})});feed();}catch(e){alert(e.message);}};el.append(head,body,like);$('rh-feed').append(el);});}catch(e){$('rh-feed').textContent=e.message;}}
+ $('rh-post-btn').onclick=async()=>{try{await call('/posts',{method:'POST',body:JSON.stringify({body:$('rh-post-body').value})});$('rh-post-body').value='';$('rh-action-msg').textContent='پست منتشر شد.';feed();}catch(e){$('rh-action-msg').textContent=e.message;}};
+ $('rh-admin-btn').onclick=async()=>{try{const d=await call('/admin-stats',{headers:{'X-Admin-Key':$('rh-admin-key').value}});$('rh-admin-result').textContent='کل کاربران: '+d.totalUsers+'\\nکاربران امروز: '+d.todayUsers+'\\nپست‌های امروز: '+d.todayPosts;}catch(e){$('rh-admin-result').textContent=e.message;}};
+ restore();feed();
+})();
+</script>
+
 </body>
 </html>
