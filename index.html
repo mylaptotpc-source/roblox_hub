@@ -1412,7 +1412,7 @@ body{background:var(--hub-bg);color:var(--hub-ink)}
 .avatar-choice.selected{border-color:#4b9cff;box-shadow:inset 0 0 0 1px #4b9cff}
 .profile-card{display:flex;align-items:center;gap:14px;padding:16px;border-radius:14px;background:#0b1423;border:1px solid rgba(243,247,252,.1);margin:20px 0}
 .profile-avatar{display:grid;place-items:center;width:58px;height:58px;border-radius:17px;background:#4b9cff;color:#07111f;font-size:2rem}
-.profile-card strong,.profile-card small{display:block}.profile-card small{color:rgba(243,247,252,.48);margin-top:5px}
+.profile-card strong,.profile-card small{display:block}.account-profile-details{padding:10px 12px;border:1px solid rgba(243,247,252,.08);border-radius:12px;background:#0b1423;margin:10px 0}.account-profile-details p{margin:5px 0;color:rgba(243,247,252,.72);font-size:.82rem;line-height:1.8}.account-profile-details strong{color:#fff}.profile-card small{color:rgba(243,247,252,.48);margin-top:5px}
 .private-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
 .private-stats div{padding:13px 8px;text-align:center;border-radius:12px;background:#0b1423;border:1px solid rgba(243,247,252,.08)}
 .private-stats strong,.private-stats span{display:block}.private-stats strong{font-size:1.3rem;color:#4b9cff}.private-stats span{font-size:.67rem;color:rgba(243,247,252,.58);margin-top:4px}
@@ -1653,7 +1653,6 @@ body.arcade-mode .account-area,body.arcade-mode #contact{display:none!important}
               <button type="button" data-v="5">★</button>
             </div>
           </div>
-          <label class="field"><span>اسم نمایشی</span><input id="reviewName" type="text" maxlength="24" placeholder="مثلاً Gamer123" required></label>
           <label class="field"><span>تعریف یا انتقاد</span><textarea id="reviewText" maxlength="400" placeholder="نظرت درباره این بازی چیه؟ تعریف کن یا انتقاد بنویس..." required></textarea></label>
           <button class="btn btn-primary" type="submit" id="reviewSubmit">ثبت نظر</button>
           <p class="comment-tip">لطفاً اطلاعات شخصی ننویس. نظرها برای همه قابل مشاهده‌اند.</p>
@@ -1683,7 +1682,6 @@ body.arcade-mode .account-area,body.arcade-mode #contact{display:none!important}
         <div class="comments-wrap">
           <form class="comment-form" id="commentForm">
             <h3>ثبت دیدگاه جدید ✍️</h3>
-            <label class="field"><span>اسم نمایشی</span><input id="commentName" type="text" maxlength="24" placeholder="مثلاً Gamer123" required></label>
             <label class="field"><span>دیدگاه</span><textarea id="commentText" maxlength="500" placeholder="نظرت رو اینجا بنویس..." required></textarea></label>
             <button class="btn btn-primary" type="submit">ثبت دیدگاه</button>
             <p class="comment-tip">برای حفظ حریم خصوصی، نام واقعی، شماره، رمز عبور یا اطلاعات شخصی‌ات را ننویس.</p>
@@ -1699,7 +1697,7 @@ body.arcade-mode .account-area,body.arcade-mode #contact{display:none!important}
         <div class="account-intro">
           <span class="section-kicker">YOUR PLAYER ID</span>
           <h2>پروفایل بازیکن</h2>
-          <p>با نام کاربری و رمز عبور حساب بساز، وارد شو و دیدگاه ثبت کن.</p>
+          <p>فقط یک نام کاربری انتخاب کن. حساب و پروفایلت روی همین مرورگر ذخیره می‌ماند.</p>
         </div>
         <button class="btn btn-primary" id="accountOpenInline" type="button">ورود یا ساخت حساب</button>
       </div>
@@ -1708,49 +1706,30 @@ body.arcade-mode .account-area,body.arcade-mode #contact{display:none!important}
     <div class="account-overlay" id="accountOverlay" aria-hidden="true">
       <section class="account-panel" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
         <button class="mini-close" id="accountClose" type="button" aria-label="بستن">×</button>
-        <div class="account-brand">ROBLOX HUB <span>ACCOUNT</span></div>
+        <div class="account-brand">ROBLOX HUB <span>PLAYER PROFILE</span></div>
         <h2 id="accountTitle">حساب بازیکن</h2>
-        <p class="account-subtitle">با نام کاربری و رمز عبور ثبت‌نام کن یا وارد شو</p>
+        <p class="account-subtitle">ثبت‌نام فقط با یک نام کاربری؛ بدون رمز عبور و ایمیل</p>
 
         <div id="authLoginStep">
-          <label class="field"><span>نام کاربری</span><input id="loginUsername" type="text" autocomplete="username" maxlength="24" placeholder="مثلاً Gamer123" dir="ltr"></label>
-          <label class="field"><span>رمز عبور</span><input id="loginPassword" type="password" autocomplete="current-password" maxlength="72" placeholder="رمز عبور" dir="ltr"></label>
-          <button class="btn btn-primary account-submit" id="loginSubmit" type="button">ورود</button>
-          <button class="account-text-button" id="goToRegister" type="button">حساب ندارم — ثبت‌نام</button>
-        </div>
-
-        <div id="authRegisterStep" hidden>
-          <label class="field"><span>نام کاربری</span><input id="registerUsername" type="text" autocomplete="username" maxlength="24" placeholder="۳ تا ۲۴ حرف انگلیسی" dir="ltr"></label>
-          <label class="field"><span>رمز عبور</span><input id="registerPassword" type="password" autocomplete="new-password" maxlength="72" placeholder="حداقل ۶ کاراکتر" dir="ltr"></label>
-          <label class="field"><span>تکرار رمز عبور</span><input id="registerPassword2" type="password" autocomplete="new-password" maxlength="72" placeholder="تکرار رمز" dir="ltr"></label>
-          <label class="field"><span>نام نمایشی (اختیاری)</span><input id="registerDisplayName" type="text" maxlength="24" autocomplete="nickname" placeholder="مثلاً PixelPilot"></label>
-          <div class="profile-heading" style="margin-top:8px"><h3 style="font-size:0.95rem;margin:0 0 8px">آواتار</h3></div>
-          <div class="avatar-choices" id="registerAvatarChoices">
-            <button type="button" class="avatar-choice selected" data-avatar="🧊" data-name="FrostByte">🧊<small>یخی</small></button>
-            <button type="button" class="avatar-choice" data-avatar="🚀" data-name="OrbitRider">🚀<small>فضایی</small></button>
-            <button type="button" class="avatar-choice" data-avatar="🐉" data-name="DragonCore">🐉<small>اژدها</small></button>
-            <button type="button" class="avatar-choice" data-avatar="🦊" data-name="FoxRunner">🦊<small>روباه</small></button>
-            <button type="button" class="avatar-choice" data-avatar="👾" data-name="PixelPilot">👾<small>پیکسلی</small></button>
-            <button type="button" class="avatar-choice" data-avatar="🛡️" data-name="ShieldHero">🛡️<small>قهرمان</small></button>
-          </div>
-          <button class="btn btn-primary account-submit" id="registerSubmit" type="button">ساخت حساب</button>
-          <button class="account-text-button" id="goToLogin" type="button">قبلاً حساب دارم — ورود</button>
-          <p class="account-note">نام کاربری و رمز را یادداشت کن تا بعداً دوباره وارد شوی.</p>
+          <label class="field"><span>نام کاربری</span><input id="loginUsername" type="text" autocomplete="username" maxlength="20" placeholder="۳ تا ۲۰ حرف انگلیسی، عدد یا _" dir="ltr"></label>
+          <button class="btn btn-primary account-submit" id="loginSubmit" type="button">ساخت حساب با این نام</button>
+          <p class="account-note">بعد از ساخت حساب، ورود در همین مرورگر به‌صورت خودکار حفظ می‌شود. برای امنیت، صرف دانستن نام کاربری برای ورود از دستگاه دیگر کافی نیست.</p>
         </div>
 
         <div id="profileStep" hidden>
-          <div class="profile-heading"><h3>ویرایش پروفایل</h3><p>نام نمایشی و آواتار را تغییر بده.</p></div>
+          <div class="profile-heading"><h3>ویرایش پروفایل</h3><p>آواتار، درباره من و بازی‌های موردعلاقه‌ات را تنظیم کن.</p></div>
           <div class="avatar-choices" id="avatarChoices">
-            <button type="button" class="avatar-choice selected" data-avatar="🧊" data-name="FrostByte">🧊<small>یخی · FrostByte</small></button>
-            <button type="button" class="avatar-choice" data-avatar="🚀" data-name="OrbitRider">🚀<small>فضایی · OrbitRider</small></button>
-            <button type="button" class="avatar-choice" data-avatar="🐉" data-name="DragonCore">🐉<small>اژدها · DragonCore</small></button>
-            <button type="button" class="avatar-choice" data-avatar="🦊" data-name="FoxRunner">🦊<small>روباه · FoxRunner</small></button>
-            <button type="button" class="avatar-choice" data-avatar="👾" data-name="PixelPilot">👾<small>پیکسلی · PixelPilot</small></button>
-            <button type="button" class="avatar-choice" data-avatar="🛡️" data-name="ShieldHero">🛡️<small>قهرمان · ShieldHero</small></button>
+            <button type="button" class="avatar-choice selected" data-avatar="🧊">🧊<small>یخی</small></button>
+            <button type="button" class="avatar-choice" data-avatar="🚀">🚀<small>فضایی</small></button>
+            <button type="button" class="avatar-choice" data-avatar="🐉">🐉<small>اژدها</small></button>
+            <button type="button" class="avatar-choice" data-avatar="🦊">🦊<small>روباه</small></button>
+            <button type="button" class="avatar-choice" data-avatar="👾">👾<small>پیکسلی</small></button>
+            <button type="button" class="avatar-choice" data-avatar="🛡️">🛡️<small>قهرمان</small></button>
           </div>
-          <label class="field"><span>نام نمایشی</span><input id="profileDisplayName" type="text" maxlength="24" autocomplete="nickname" placeholder="مثلاً PixelPilot"></label>
+          <label class="field"><span>درباره من</span><textarea id="profileBio" maxlength="180" rows="3" placeholder="کمی درباره خودت بنویس..."></textarea></label>
+          <label class="field"><span>بازی‌های موردعلاقه</span><input id="profileFavorites" type="text" maxlength="320" placeholder="مثلاً Brookhaven, Blox Fruits"></label>
           <button class="btn btn-primary account-submit" id="saveProfile" type="button">ذخیره پروفایل</button>
-          <button class="account-text-button" id="backToDashboard" type="button">بازگشت</button>
+          <button class="account-text-button" id="backToDashboard" type="button">بازگشت به پروفایل</button>
         </div>
 
         <div id="accountDashboard" hidden>
@@ -1759,16 +1738,16 @@ body.arcade-mode .account-area,body.arcade-mode #contact{display:none!important}
             <div><strong id="profileName">Player</strong><small id="profilePhoneMasked">@username</small></div>
           </div>
           <div class="private-stats">
-            <div><strong id="privateCommentCount">—</strong><span>دیدگاه‌های من</span></div>
-            <div><strong id="privateReviewCount">—</strong><span>امتیازهای من</span></div>
-            <div><strong id="privateBestScore">—</strong><span>بهترین رکورد من</span></div>
+            <div><strong id="privateCommentCount">۰</strong><span>دیدگاه‌ها</span></div>
+            <div><strong id="privateReviewCount">۰</strong><span>نظرهای بازی</span></div>
+            <div><strong id="privatePostCount">۰</strong><span>پست‌های جامعه</span></div>
           </div>
-          <p class="account-note">این آمار فقط در حساب خودت نمایش داده می‌شود و در صفحه عمومی قرار نمی‌گیرد.</p>
-          <button class="btn btn-ghost account-submit" id="editProfile" type="button">ویرایش پروفایل</button>
-          <button class="account-text-button danger" id="logoutAccount" type="button">خروج از حساب</button>
+          <div class="account-profile-details"><p><strong>درباره من:</strong> <span id="dashboardBio">هنوز چیزی ننوشته‌ای.</span></p><p><strong>بازی‌های محبوب:</strong> <span id="dashboardFavorites">هنوز انتخاب نشده.</span></p></div>
+          <a class="btn btn-ghost account-submit" href="#rh-community" id="openCommunityProfile">رفتن به پروفایل و جامعه</a>
+          <button class="btn btn-primary account-submit" id="editProfile" type="button">ویرایش پروفایل</button>
         </div>
         <p class="account-error" id="accountMessage" role="status" aria-live="polite"></p>
-        <p class="account-legal">با ورود، با شرایط استفاده و سیاست حریم خصوصی سایت موافقت می‌کنی.</p>
+        <p class="account-legal">نام کاربری و پروفایل در پایگاه داده سایت ثبت می‌شود. نام کاربری را عمومی در نظر بگیر و اطلاعات شخصی وارد نکن.</p>
       </section>
     </div>
 </main>
@@ -1806,9 +1785,9 @@ body.arcade-mode .account-area,body.arcade-mode #contact{display:none!important}
         </div>
         <div class="info-box">
           <h3>۱. چه اطلاعاتی دریافت می‌شود؟</h3>
-          <p>برای ثبت دیدگاه، نام نمایشی و متن دیدگاه از شما دریافت می‌شود. لطفاً از نام واقعی، شماره تلفن، نشانی، رمز عبور یا هر اطلاعات حساس دیگری استفاده نکنید.</p>
+          <p>برای ساخت حساب فقط نام کاربری دریافت می‌شود. یک شناسه نشست تصادفی در مرورگر ذخیره می‌شود تا در مراجعه بعدی در همان مرورگر به‌صورت خودکار وارد شوید. لطفاً از نام واقعی یا اطلاعات حساس استفاده نکنید.</p>
           <h3 style="margin-top:18px">۲. دیدگاه‌ها و نمایش عمومی</h3>
-          <p>دیدگاه‌های ثبت‌شده در پایگاه داده سایت ذخیره می‌شوند و نام نمایشی و متن آن‌ها برای بازدیدکنندگان سایت قابل مشاهده است. اطلاعاتی را در دیدگاه‌ها ننویسید که نمی‌خواهید عمومی شود.</p>
+          <p>دیدگاه‌های ثبت‌شده در پایگاه داده سایت ذخیره می‌شوند و نام کاربری و متن آن‌ها برای بازدیدکنندگان سایت قابل مشاهده است. اطلاعاتی را در دیدگاه‌ها ننویسید که نمی‌خواهید عمومی شود.</p>
           <h3 style="margin-top:18px">۳. آمار بازدید</h3>
           <p>این سایت از Cloudflare Web Analytics برای بررسی آمار کلی بازدید و عملکرد سایت استفاده می‌کند. Cloudflare ممکن است داده‌های فنی مربوط به بازدید را طبق سیاست حفظ حریم خصوصی و شرایط سرویس خود پردازش کند.</p>
           <h3 style="margin-top:18px">۴. کوکی‌ها و سرویس‌های دیگر</h3>
@@ -2222,14 +2201,14 @@ const gameCoverArt = {"Steal An Egg":"data:image/webp;base64,UklGRjqaAABXRUJQVlA
 
     commentForm.addEventListener('submit',async event=>{
       event.preventDefault();
-      const name=document.getElementById('commentName').value.trim();
       const text=document.getElementById('commentText').value.trim();
-      if(!name||!text)return;
+      if(!text)return;
+      if(!window.__hubAuthToken){window.openHubAccount?.();return;}
       submitButton.disabled=true;submitButton.textContent=t('در حال ثبت...');
       try{
         const response=await fetch(API_BASE + '/api/comments',{
           method:'POST',headers:{'Content-Type':'application/json',...(window.__hubAuthToken?{Authorization:'Bearer '+window.__hubAuthToken}:{})},
-          body:JSON.stringify({name:window.__hubProfile?.displayName||name,text})
+          body:JSON.stringify({text})
         });
         const data=await response.json();
         if(!response.ok)throw new Error(data.error||'ثبت دیدگاه انجام نشد.');
@@ -2320,16 +2299,16 @@ const gameCoverArt = {"Steal An Egg":"data:image/webp;base64,UklGRjqaAABXRUJQVlA
       e.preventDefault();
       if(!currentReviewGame) return;
       if(!selectedRating){ alert('لطفاً امتیاز (ستاره) را انتخاب کن.'); return; }
-      const name = document.getElementById('reviewName').value.trim();
       const text = document.getElementById('reviewText').value.trim();
-      if(!name||!text) return;
+      if(!text) return;
+      if(!window.__hubAuthToken){window.openHubAccount?.();return;}
       reviewSubmit.disabled = true;
       reviewSubmit.textContent = 'در حال ثبت...';
       try{
         const res = await fetch(API_BASE + '/api/reviews',{
           method:'POST',
           headers:{'Content-Type':'application/json',...(window.__hubAuthToken?{Authorization:'Bearer '+window.__hubAuthToken}:{})},
-          body: JSON.stringify({ game: currentReviewGame, name:window.__hubProfile?.displayName||name, text, rating: selectedRating })
+          body: JSON.stringify({ game: currentReviewGame, text, rating: selectedRating })
         });
         const data = await res.json();
         if(!res.ok) throw new Error(data.error||'ثبت انجام نشد');
@@ -3706,27 +3685,15 @@ const gameCoverArt = {"Steal An Egg":"data:image/webp;base64,UklGRjqaAABXRUJQVlA
 
 <script>
 (() => {
-  const API = (typeof API_BASE === 'string' ? API_BASE : '').replace(/\/$/,'');
+  const API = (typeof API_BASE === 'string' ? API_BASE : '').replace(/\/$/,'') + '/api/community';
   const $ = id => document.getElementById(id);
   const overlay = $('accountOverlay');
   if (!overlay || !API) return;
 
-  let accessToken = null;
+  let token = '';
   let currentProfile = null;
   let chosenAvatar = '🧊';
-
-  try {
-    const saved = localStorage.getItem('robloxHubAuth');
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      if (parsed && parsed.accessToken) {
-        accessToken = parsed.accessToken;
-        currentProfile = parsed.profile || null;
-        window.__hubAuthToken = accessToken;
-        window.__hubProfile = currentProfile;
-      }
-    }
-  } catch (_) {}
+  try { token = localStorage.getItem('rhCommunityToken') || ''; } catch (_) {}
 
   const message = (value, bad=false) => {
     const el = $('accountMessage');
@@ -3734,67 +3701,40 @@ const gameCoverArt = {"Steal An Egg":"data:image/webp;base64,UklGRjqaAABXRUJQVlA
     el.textContent = value || '';
     el.style.color = bad ? '#f3a8a8' : '#4b9cff';
   };
-
-  const showStep = id => {
-    ['authLoginStep','authRegisterStep','profileStep','accountDashboard'].forEach(x => {
-      const el = $(x);
-      if (el) el.hidden = x !== id;
-    });
-  };
-
+  const showStep = id => ['authLoginStep','profileStep','accountDashboard'].forEach(x => { if ($(x)) $(x).hidden = x !== id; });
   const persist = () => {
-    try {
-      if (accessToken) {
-        localStorage.setItem('robloxHubAuth', JSON.stringify({ accessToken, profile: currentProfile }));
-      } else {
-        localStorage.removeItem('robloxHubAuth');
-      }
-    } catch (_) {}
+    try { if (token) localStorage.setItem('rhCommunityToken', token); else localStorage.removeItem('rhCommunityToken'); } catch (_) {}
+    window.__hubAuthToken = token || null;
   };
-
   const open = () => {
     overlay.classList.add('open');
     overlay.setAttribute('aria-hidden','false');
     message('');
-    if (accessToken) loadAccount();
+    if (token) { showStep('accountDashboard'); loadProfile(); }
     else showStep('authLoginStep');
   };
-  const close = () => {
-    overlay.classList.remove('open');
-    overlay.setAttribute('aria-hidden','true');
-  };
+  const close = () => { overlay.classList.remove('open'); overlay.setAttribute('aria-hidden','true'); };
+  window.openHubAccount = open;
+  window.addEventListener('rh-auth-changed', () => { try { token = localStorage.getItem('rhCommunityToken') || ''; } catch (_) {} window.__hubAuthToken = token || null; if (token) loadProfile(); });
+  window.addEventListener('rh-profile-updated', () => { if (token) loadProfile(); });
 
   $('accountOpen')?.addEventListener('click', open);
   $('accountOpenInline')?.addEventListener('click', open);
   $('accountClose')?.addEventListener('click', close);
   overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
+  $('backToDashboard')?.addEventListener('click', () => showStep('accountDashboard'));
+  $('openCommunityProfile')?.addEventListener('click', close);
 
-  $('goToRegister')?.addEventListener('click', () => { message(''); showStep('authRegisterStep'); });
-  $('goToLogin')?.addEventListener('click', () => { message(''); showStep('authLoginStep'); });
-  $('backToDashboard')?.addEventListener('click', () => { message(''); showStep('accountDashboard'); });
-
-  const bindAvatars = (containerId) => {
-    const box = $(containerId);
-    if (!box) return;
-    box.addEventListener('click', e => {
-      const b = e.target.closest('[data-avatar]');
-      if (!b) return;
-      chosenAvatar = b.dataset.avatar;
-      if (b.dataset.name && containerId === 'avatarChoices' && $('profileDisplayName') && !$('profileDisplayName').value.trim()) {
-        $('profileDisplayName').value = b.dataset.name;
-      }
-      if (b.dataset.name && containerId === 'registerAvatarChoices' && $('registerDisplayName') && !$('registerDisplayName').value.trim()) {
-        $('registerDisplayName').value = b.dataset.name;
-      }
-      box.querySelectorAll('.avatar-choice').forEach(x => x.classList.toggle('selected', x === b));
-    });
-  };
-  bindAvatars('avatarChoices');
-  bindAvatars('registerAvatarChoices');
+  $('avatarChoices')?.addEventListener('click', e => {
+    const b = e.target.closest('[data-avatar]');
+    if (!b) return;
+    chosenAvatar = b.dataset.avatar || '🧊';
+    $('avatarChoices').querySelectorAll('.avatar-choice').forEach(x => x.classList.toggle('selected', x === b));
+  });
 
   async function api(path, options={}) {
     const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
-    if (accessToken) headers.Authorization = 'Bearer ' + accessToken;
+    if (token) headers.Authorization = 'Bearer ' + token;
     const res = await fetch(API + path, { ...options, headers, cache: 'no-store' });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.message || data.error || 'درخواست انجام نشد. دوباره تلاش کن.');
@@ -3803,222 +3743,107 @@ const gameCoverArt = {"Steal An Egg":"data:image/webp;base64,UklGRjqaAABXRUJQVlA
 
   function applyProfileUI(p) {
     if (!p) return;
-    if ($('profileName')) $('profileName').textContent = p.displayName || p.username || 'Player';
+    if ($('profileName')) $('profileName').textContent = p.username || 'Player';
     if ($('profileAvatar')) $('profileAvatar').textContent = p.avatar || '🧊';
     if ($('navAvatar')) $('navAvatar').textContent = p.avatar || '◉';
-    if ($('accountButtonText')) $('accountButtonText').textContent = p.displayName || p.username || 'حساب من';
-    if ($('profilePhoneMasked')) $('profilePhoneMasked').textContent = p.username ? ('@' + p.username) : '';
-    if ($('commentName') && p.displayName) $('commentName').value = p.displayName;
-    if ($('reviewName') && p.displayName) $('reviewName').value = p.displayName;
+    if ($('accountButtonText')) $('accountButtonText').textContent = p.username || 'پروفایل من';
+    if ($('profilePhoneMasked')) $('profilePhoneMasked').textContent = p.username ? '@' + p.username : '';
+    if ($('dashboardBio')) $('dashboardBio').textContent = p.bio || 'هنوز چیزی ننوشته‌ای.';
+    if ($('dashboardFavorites')) $('dashboardFavorites').textContent = (p.favorites || []).join('، ') || 'هنوز انتخاب نشده.';
+    window.__hubProfile = p;
   }
 
-  async function loadAccount() {
+  async function loadProfile() {
     try {
-      const data = await api('/api/me');
-      currentProfile = data.profile || data;
+      const data = await api('/profile');
+      currentProfile = data.profile;
       window.__hubProfile = currentProfile;
+      persist();
       applyProfileUI(currentProfile);
       showStep('accountDashboard');
-      try {
-        const stats = await api('/api/me/private-stats');
-        if ($('privateCommentCount')) $('privateCommentCount').textContent = stats.commentCount ?? '۰';
-        if ($('privateReviewCount')) $('privateReviewCount').textContent = stats.reviewCount ?? '۰';
-        if ($('privateBestScore')) $('privateBestScore').textContent = stats.bestScore ?? '—';
-      } catch (_) {
-        if ($('privateCommentCount')) $('privateCommentCount').textContent = '—';
-        if ($('privateReviewCount')) $('privateReviewCount').textContent = '—';
-        if ($('privateBestScore')) $('privateBestScore').textContent = '—';
-      }
-      persist();
+      const stats = await api('/stats').catch(() => ({}));
+      if ($('privateCommentCount')) $('privateCommentCount').textContent = stats.commentCount ?? '۰';
+      if ($('privateReviewCount')) $('privateReviewCount').textContent = stats.reviewCount ?? '۰';
+      if ($('privatePostCount')) $('privatePostCount').textContent = stats.postCount ?? '۰';
       message('');
     } catch (e) {
-      accessToken = null;
+      token = '';
       currentProfile = null;
-      window.__hubAuthToken = null;
       window.__hubProfile = null;
       persist();
-      message(e.message, true);
+      if ($('navAvatar')) $('navAvatar').textContent = '◉';
+      if ($('accountButtonText')) $('accountButtonText').textContent = 'ورود / پروفایل';
       showStep('authLoginStep');
+      if (e.message) message(e.message, true);
     }
   }
 
+  $('loginUsername')?.addEventListener('keydown', e => { if (e.key === 'Enter') $('loginSubmit')?.click(); });
   $('loginSubmit')?.addEventListener('click', async () => {
     const username = ($('loginUsername')?.value || '').trim();
-    const password = $('loginPassword')?.value || '';
-    if (!username || !password) { message('نام کاربری و رمز عبور را وارد کن.', true); return; }
-    $('loginSubmit').disabled = true;
-    message('در حال ورود…');
-    try {
-      const data = await api('/api/auth/login', {
-        method: 'POST',
-        body: JSON.stringify({ username, password })
-      });
-      if (!data.accessToken) throw new Error('پاسخ ورود نامعتبر بود.');
-      accessToken = data.accessToken;
-      window.__hubAuthToken = accessToken;
-      currentProfile = data.profile || null;
-      window.__hubProfile = currentProfile;
-      applyProfileUI(currentProfile);
-      persist();
-      if ($('loginPassword')) $('loginPassword').value = '';
-      await loadAccount();
-      message('با موفقیت وارد شدی.');
-    } catch (e) {
-      message(e.message, true);
-    } finally {
-      $('loginSubmit').disabled = false;
-    }
-  });
-
-  $('registerSubmit')?.addEventListener('click', async () => {
-    const username = ($('registerUsername')?.value || '').trim();
-    const password = $('registerPassword')?.value || '';
-    const password2 = $('registerPassword2')?.value || '';
-    const displayName = ($('registerDisplayName')?.value || '').trim();
-    if (!/^[a-zA-Z0-9_]{3,24}$/.test(username)) {
-      message('نام کاربری باید ۳ تا ۲۴ حرف انگلیسی، عدد یا _ باشد.', true);
+    if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+      message('نام کاربری باید ۳ تا ۲۰ حرف انگلیسی، عدد یا _ باشد.', true);
       return;
     }
-    if (password.length < 6) { message('رمز عبور حداقل ۶ کاراکتر باشد.', true); return; }
-    if (password !== password2) { message('تکرار رمز عبور یکسان نیست.', true); return; }
-    $('registerSubmit').disabled = true;
+    $('loginSubmit').disabled = true;
     message('در حال ساخت حساب…');
     try {
-      const data = await api('/api/auth/register', {
-        method: 'POST',
-        body: JSON.stringify({
-          username,
-          password,
-          displayName: displayName || username,
-          avatar: chosenAvatar
-        })
-      });
-      if (!data.accessToken) throw new Error('ثبت‌نام کامل نشد.');
-      accessToken = data.accessToken;
-      window.__hubAuthToken = accessToken;
-      currentProfile = data.profile || null;
-      window.__hubProfile = currentProfile;
-      applyProfileUI(currentProfile);
+      const data = await api('/profile', { method: 'POST', body: JSON.stringify({ username, avatar: chosenAvatar }) });
+      if (!data.token || !data.profile) throw new Error('پاسخ ساخت حساب معتبر نیست.');
+      token = data.token;
+      currentProfile = data.profile;
       persist();
-      if ($('registerPassword')) $('registerPassword').value = '';
-      if ($('registerPassword2')) $('registerPassword2').value = '';
-      await loadAccount();
-      message('حساب ساخته شد و وارد شدی.');
-    } catch (e) {
-      message(e.message, true);
-    } finally {
-      $('registerSubmit').disabled = false;
-    }
+      window.dispatchEvent(new Event('rh-auth-changed'));
+      applyProfileUI(currentProfile);
+      $('loginUsername').value = '';
+      await loadProfile();
+      message('حساب ساخته شد و ورود خودکار فعال است.');
+    } catch (e) { message(e.message, true); }
+    finally { $('loginSubmit').disabled = false; }
   });
 
   $('saveProfile')?.addEventListener('click', async () => {
-    const displayName = ($('profileDisplayName')?.value || '').trim();
-    if (displayName.length < 2) { message('نام نمایشی باید حداقل دو حرف داشته باشد.', true); return; }
+    const bio = ($('profileBio')?.value || '').trim();
+    const favorites = ($('profileFavorites')?.value || '').split(',').map(x => x.trim()).filter(Boolean).slice(0,8);
     $('saveProfile').disabled = true;
     try {
-      const data = await api('/api/me/profile', {
-        method: 'PUT',
-        body: JSON.stringify({ displayName, avatar: chosenAvatar })
-      });
-      currentProfile = data.profile || { ...currentProfile, displayName, avatar: chosenAvatar };
-      window.__hubProfile = currentProfile;
+      const data = await api('/profile', { method: 'PUT', body: JSON.stringify({ bio, favorites, avatar: chosenAvatar }) });
+      currentProfile = data.profile;
       applyProfileUI(currentProfile);
-      persist();
-      await loadAccount();
+      window.dispatchEvent(new Event('rh-profile-updated'));
+      showStep('accountDashboard');
       message('پروفایل ذخیره شد.');
-    } catch (e) {
-      message(e.message, true);
-    } finally {
-      $('saveProfile').disabled = false;
-    }
+    } catch (e) { message(e.message, true); }
+    finally { $('saveProfile').disabled = false; }
   });
 
   $('editProfile')?.addEventListener('click', () => {
-    if ($('profileDisplayName')) $('profileDisplayName').value = currentProfile?.displayName || '';
-    chosenAvatar = currentProfile?.avatar || '🧊';
-    $('avatarChoices')?.querySelectorAll('.avatar-choice').forEach(x =>
-      x.classList.toggle('selected', x.dataset.avatar === chosenAvatar)
-    );
-    showStep('profileStep');
-  });
-
-  $('logoutAccount')?.addEventListener('click', async () => {
-    try { await api('/api/auth/logout', { method: 'POST', body: '{}' }); } catch (_) {}
-    accessToken = null;
-    currentProfile = null;
-    window.__hubAuthToken = null;
-    window.__hubProfile = null;
-    persist();
-    if ($('navAvatar')) $('navAvatar').textContent = '◉';
-    if ($('accountButtonText')) $('accountButtonText').textContent = 'ورود / پروفایل';
-    showStep('authLoginStep');
-    message('از حساب خارج شدی.');
-  });
-
-  // Restore session
-  if (accessToken) {
-    loadAccount().catch(() => {});
-  }
-
-  // Require login for comments/reviews (soft prompt)
-  const commentForm = $('commentForm');
-  const reviewForm = $('reviewForm');
-  if (commentForm) {
-    commentForm.addEventListener('submit', e => {
-      if (!accessToken) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        open();
-        message('برای ثبت دیدگاه ابتدا وارد حساب شو.', true);
-      } else {
-        const nameEl = $('commentName');
-        if (nameEl && currentProfile) nameEl.value = currentProfile.displayName || currentProfile.username || nameEl.value;
-      }
-    }, true);
-  }
-  if (reviewForm) {
-    reviewForm.addEventListener('submit', e => {
-      if (!accessToken) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        open();
-        message('برای ثبت نظر ابتدا وارد حساب شو.', true);
-      } else {
-        const nameEl = $('reviewName');
-        if (nameEl && currentProfile) nameEl.value = currentProfile.displayName || currentProfile.username || nameEl.value;
-      }
-    }, true);
-  }
-
-  const syncDisplayName = () => {
     if (!currentProfile) return;
-    if ($('commentName')) $('commentName').value = currentProfile.displayName || currentProfile.username || '';
-    if ($('reviewName')) $('reviewName').value = currentProfile.displayName || currentProfile.username || '';
-  };
-  $('accountOpen')?.addEventListener('click', syncDisplayName);
-  $('accountOpenInline')?.addEventListener('click', syncDisplayName);
-  document.addEventListener('focusin', e => {
-    if (e.target?.id === 'commentText' || e.target?.id === 'reviewText') syncDisplayName();
+    $('profileBio').value = currentProfile.bio || '';
+    $('profileFavorites').value = (currentProfile.favorites || []).join(', ');
+    chosenAvatar = currentProfile.avatar || '🧊';
+    $('avatarChoices')?.querySelectorAll('.avatar-choice').forEach(x => x.classList.toggle('selected', x.dataset.avatar === chosenAvatar));
+    showStep('profileStep');
+    message('');
   });
 
-  // Attach bearer token to comment/review fetches if possible by patching fetch is too broad;
-  // the existing form handlers should be updated to send Authorization.
-  // Monkey-patch only relative API comment/review posts via wrapping is heavy;
-  // instead intercept XMLHttpRequest/fetch is not ideal. Update known handlers if they re-fetch.
-  const originalFetch = window.fetch;
-  window.fetch = function(input, init) {
-    try {
-      const url = typeof input === 'string' ? input : (input && input.url) || '';
-      if (accessToken && typeof url === 'string' && url.includes(API) &&
-          (url.includes('/api/comments') || url.includes('/api/reviews') || url.includes('/api/me'))) {
-        init = init ? { ...init } : {};
-        const headers = new Headers(init.headers || {});
-        if (!headers.has('Authorization')) headers.set('Authorization', 'Bearer ' + accessToken);
-        init.headers = headers;
+  // Restore the persistent browser session automatically.
+  window.__hubAuthToken = token || null;
+  if (token) { showStep('accountDashboard'); loadProfile(); }
+  else showStep('authLoginStep');
+
+  // Comments and game reviews must use the same persistent profile identity.
+  for (const formId of ['commentForm','reviewForm']) {
+    const form = $(formId);
+    form?.addEventListener('submit', e => {
+      if (!token) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        open();
+        message('برای ثبت دیدگاه یا نظر بازی ابتدا حساب بساز.', true);
       }
-    } catch (_) {}
-    return originalFetch.call(this, input, init);
-  };
+    }, true);
+  }
 })();
 </script>
 
@@ -4041,16 +3866,8 @@ const gameCoverArt = {"Steal An Egg":"data:image/webp;base64,UklGRjqaAABXRUJQVlA
   </div>
   <div id="rh-create" class="rh-card">
     <h3>ساخت پروفایل رایگان</h3>
-    <p class="rh-muted">یک نام کاربری انتخاب کن و تصویر دلخواهت را بردار.</p>
-    <input id="rh-username" class="rh-input" maxlength="20" placeholder="نام کاربری (۳ تا ۲۰ حرف انگلیسی)">
-    <div class="rh-avatars" id="rh-avatar-choices">
-      <img class="rh-avatar selected" data-avatar="https://images.unsplash.com/photo-1535713875002-d1d0cf377798?w=160&h=160&fit=crop&crop=faces" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377798?w=160&h=160&fit=crop&crop=faces">
-      <img class="rh-avatar" data-avatar="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=160&h=160&fit=crop&crop=faces" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=160&h=160&fit=crop&crop=faces">
-      <img class="rh-avatar" data-avatar="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=160&h=160&fit=crop&crop=faces" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=160&h=160&fit=crop&crop=faces">
-      <img class="rh-avatar" data-avatar="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=160&h=160&fit=crop&crop=faces" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=160&h=160&fit=crop&crop=faces">
-      <img class="rh-avatar" data-avatar="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=160&h=160&fit=crop&crop=faces" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=160&h=160&fit=crop&crop=faces">
-      <img class="rh-avatar" data-avatar="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=160&h=160&fit=crop&crop=faces" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=160&h=160&fit=crop&crop=faces">
-    </div>
+    <p class="rh-muted">فقط یک نام کاربری انتخاب کن؛ بدون ایمیل، رمز عبور یا اطلاعات اضافی.</p>
+    <input id="rh-username" class="rh-input" maxlength="20" autocomplete="nickname" placeholder="نام کاربری (۳ تا ۲۰ حرف انگلیسی)">
     <button id="rh-create-btn" class="rh-btn">ساخت پروفایل</button><div id="rh-create-msg" class="rh-muted" aria-live="polite"></div>
   </div>
   <div id="rh-profile" class="rh-card rh-hidden">
@@ -4068,15 +3885,16 @@ const gameCoverArt = {"Steal An Egg":"data:image/webp;base64,UklGRjqaAABXRUJQVlA
 </section>
 <script>
 (()=> {
- const $=id=>document.getElementById(id), API='/api/community';
- let token=localStorage.getItem('rhCommunityToken')||'', avatar=$('rh-avatar-choices').querySelector('[data-avatar]').dataset.avatar;
+ const $=id=>document.getElementById(id), API=(typeof API_BASE==='string'?API_BASE.replace(/\/$/,''):'')+'/api/community';
+ let token=localStorage.getItem('rhCommunityToken')||'';
  const headers=()=>({'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})});
  async function call(path,opts={}){const r=await fetch(API+path,{...opts,headers:{...headers(),...(opts.headers||{})},cache:'no-store'});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.message||'خطا در ارتباط با سرور');return d;}
- $('rh-avatar-choices').addEventListener('click',e=>{const a=e.target.closest('[data-avatar]');if(!a)return;avatar=a.dataset.avatar;$('rh-avatar-choices').querySelectorAll('.rh-avatar').forEach(x=>x.classList.toggle('selected',x===a));});
- function showProfile(p){$('rh-create').classList.add('rh-hidden');$('rh-profile').classList.remove('rh-hidden');$('rh-my-name').textContent='@'+p.username;$('rh-my-avatar').src=p.avatarUrl;$('rh-bio').value=p.bio||'';$('rh-favorites').value=(p.favorites||[]).join(', ');$('rh-joined').textContent='عضویت: '+(p.createdAt||'');}
+ function showProfile(p){$('rh-create').classList.add('rh-hidden');$('rh-profile').classList.remove('rh-hidden');$('rh-my-name').textContent=(p.avatar||'🧊')+' @'+p.username;$('rh-my-avatar').src=p.avatarUrl;$('rh-bio').value=p.bio||'';$('rh-favorites').value=(p.favorites||[]).join(', ');$('rh-joined').textContent='عضویت: '+(p.createdAt||'');}
  async function restore(){if(!token)return;try{const d=await call('/profile');showProfile(d.profile);}catch(e){token='';localStorage.removeItem('rhCommunityToken');}}
- $('rh-create-btn').onclick=async()=>{const username=$('rh-username').value.trim();$('rh-create-msg').textContent='در حال ساخت...';try{const d=await call('/profile',{method:'POST',body:JSON.stringify({username,avatarUrl:avatar})});token=d.token;localStorage.setItem('rhCommunityToken',token);showProfile(d.profile);$('rh-create-msg').textContent='پروفایل ساخته شد.';}catch(e){$('rh-create-msg').textContent=e.message;}};
- $('rh-save').onclick=async()=>{try{await call('/profile',{method:'PUT',body:JSON.stringify({bio:$('rh-bio').value,favorites:$('rh-favorites').value.split(',').map(x=>x.trim()).filter(Boolean)})});$('rh-action-msg').textContent='پروفایل ذخیره شد.';}catch(e){$('rh-action-msg').textContent=e.message;}};
+ $('rh-create-btn').onclick=async()=>{const username=$('rh-username').value.trim();$('rh-create-msg').textContent='در حال ساخت...';try{const d=await call('/profile',{method:'POST',body:JSON.stringify({username})});token=d.token;localStorage.setItem('rhCommunityToken',token);window.__hubAuthToken=token;window.__hubProfile=d.profile;showProfile(d.profile);window.dispatchEvent(new Event('rh-auth-changed'));$('rh-create-msg').textContent='پروفایل ساخته شد.';}catch(e){$('rh-create-msg').textContent=e.message;}};
+ window.addEventListener('rh-auth-changed',()=>{token=localStorage.getItem('rhCommunityToken')||'';if(token)restore();});
+ window.addEventListener('rh-profile-updated',()=>{if(token)restore();});
+ $('rh-save').onclick=async()=>{try{const d=await call('/profile',{method:'PUT',body:JSON.stringify({bio:$('rh-bio').value,favorites:$('rh-favorites').value.split(',').map(x=>x.trim()).filter(Boolean)})});window.__hubProfile=d.profile;window.dispatchEvent(new Event('rh-profile-updated'));$('rh-action-msg').textContent='پروفایل ذخیره شد.';}catch(e){$('rh-action-msg').textContent=e.message;}};
  async function feed(){try{const d=await call('/posts');$('rh-feed').innerHTML='';if(!d.posts.length){$('rh-feed').textContent='هنوز پستی منتشر نشده است.';return;}d.posts.forEach(p=>{const el=document.createElement('article');el.className='rh-post';const head=document.createElement('div');head.className='rh-posthead';const img=document.createElement('img');img.src=p.avatar_url;img.alt='';const b=document.createElement('strong');b.textContent='@'+p.username;head.append(img,b);const body=document.createElement('p');body.textContent=p.body;const like=document.createElement('button');like.className='rh-btn secondary';like.textContent='♥ '+p.likes;like.onclick=async()=>{try{await call('/like',{method:'POST',body:JSON.stringify({postId:p.id})});feed();}catch(e){alert(e.message);}};el.append(head,body,like);$('rh-feed').append(el);});}catch(e){$('rh-feed').textContent=e.message;}}
  $('rh-post-btn').onclick=async()=>{try{await call('/posts',{method:'POST',body:JSON.stringify({body:$('rh-post-body').value})});$('rh-post-body').value='';$('rh-action-msg').textContent='پست منتشر شد.';feed();}catch(e){$('rh-action-msg').textContent=e.message;}};
  $('rh-admin-btn').onclick=async()=>{try{const d=await call('/admin-stats',{headers:{'X-Admin-Key':$('rh-admin-key').value}});$('rh-admin-result').textContent='کل کاربران: '+d.totalUsers+'\\nکاربران امروز: '+d.todayUsers+'\\nپست‌های امروز: '+d.todayPosts;}catch(e){$('rh-admin-result').textContent=e.message;}};
