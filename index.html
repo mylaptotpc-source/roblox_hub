@@ -4476,7 +4476,7 @@ const gameCoverArt = {"Steal An Egg":"data:image/webp;base64,UklGRjqaAABXRUJQVlA
         data = await api('/login', { method: 'POST', body: JSON.stringify({ username, password }) });
       } catch (loginErr) {
         const loginMsg = String(loginErr.message || '');
-        if (loginMsg.includes('اشتباه') || loginMsg.includes('رمز ندارد')) {
+        if (loginMsg.includes('رمز عبور اشتباه') || loginMsg.includes('رمز ندارد')) {
           throw loginErr;
         }
         mode = 'register';
@@ -4845,7 +4845,7 @@ const gameCoverArt = {"Steal An Egg":"data:image/webp;base64,UklGRjqaAABXRUJQVlA
     } catch (loginErr) {
       const loginMsg = String(loginErr.message || '');
       // Wrong password for existing user → stop (do not create another account)
-      if (loginMsg.includes('اشتباه') || loginMsg.includes('رمز ندارد')) {
+      if (loginMsg.includes('رمز عبور اشتباه') || loginMsg.includes('رمز ندارد')) {
         throw loginErr;
       }
       // 3) Register new account
