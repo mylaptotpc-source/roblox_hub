@@ -43,7 +43,7 @@
   <meta name="google-site-verification" content="_Y-hZ7py-3aCKzQKigPJGct2g3jfMsabvKrMz0crq4o" />
   <meta name="google-site-verification" content="93RpW-3gpZ_hexqZ7NdMWRWS5zMMynRoPpDeGRfpTyw" />
   <meta name="msvalidate.01" content="E2BA2939BA0526FA98BA5607D4D57960" />
-  <meta name="theme-color" content="#101225">
+  <meta name="theme-color" content="#000000">
   <title>Roblox Hub | معرفی بازی‌های روبلاکس، اخبار و راهنما</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
@@ -1429,6 +1429,661 @@ body.arcade-mode .account-area,body.arcade-mode #contact{display:none!important}
       #minigames:not([hidden]) { display: block !important; }
       #miniOverlay.open, body.arcade-mode #miniOverlay.open { display: flex !important; }
     </style>
+
+<style id="roblox-hub-premium-entry-styles">
+/* Removed: animated rotating border around the viewport. */
+
+/* The account is the first screen; the rest of the site is inaccessible until entry. */
+body.hub-entry-locked> :not(#entryGate):not(#languageDock){visibility:hidden!important;pointer-events:none!important}
+body.hub-entry-locked{overflow:hidden}
+#entryGate{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;overflow:auto;padding:28px 18px;
+  background:radial-gradient(ellipse at 18% 15%,rgba(125,143,170,.20),transparent 35%),radial-gradient(ellipse at 85% 88%,rgba(190,198,210,.12),transparent 36%),rgba(5,8,13,.96);backdrop-filter:blur(18px)}
+#entryGate[hidden]{display:none!important}
+.entry-shell{width:min(1080px,100%);display:grid;grid-template-columns:1fr .92fr;gap:clamp(24px,5vw,70px);align-items:center}
+.entry-brand{padding:14px 0}.entry-logo{display:inline-flex;align-items:center;gap:12px;color:#eef3f9;font-weight:900;letter-spacing:2px;font-size:.88rem}
+.entry-logo-mark{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;font-size:1.6rem;background:linear-gradient(145deg,#dce4ef,#526273);color:#101821;box-shadow:0 0 34px rgba(210,222,238,.22)}
+.entry-brand h1{font-size:clamp(2.4rem,5vw,4.7rem);line-height:1.16;margin:28px 0 16px;color:#f4f7fb;letter-spacing:-1.8px}
+.entry-brand h1 span{background:linear-gradient(105deg,#fff,#9da9b8 60%,#d6dce5);background-clip:text;-webkit-background-clip:text;color:transparent}
+.entry-brand p{max-width:480px;color:rgba(231,237,245,.63);line-height:2;font-size:.96rem}
+.entry-pills{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.entry-pills span{padding:7px 12px;border-radius:999px;border:1px solid rgba(235,241,248,.14);background:rgba(255,255,255,.04);font-size:.72rem;color:#c4cedb}
+.entry-card{position:relative;overflow:hidden;padding:clamp(24px,4vw,38px);border:1px solid rgba(230,238,248,.18);border-radius:26px;
+  background:linear-gradient(145deg,rgba(27,36,48,.96),rgba(12,17,24,.96));box-shadow:0 32px 100px rgba(0,0,0,.48),0 0 42px rgba(222,232,245,.07)}
+.entry-card:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#eef3f8 48%,#8996a6,transparent);opacity:.8}
+.entry-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px}
+.entry-step-label{font-size:.68rem;font-weight:900;letter-spacing:2px;color:#aeb9c8}
+.entry-card h2{font-size:1.7rem;margin:6px 0;color:#f3f6fa}.entry-card .entry-desc{color:#aab5c3;font-size:.84rem;line-height:1.9;margin:0 0 20px}
+.entry-field{display:grid;gap:8px;margin:17px 0}.entry-field label,.entry-field>span{color:#bdc8d5;font-size:.8rem;font-weight:700}
+.entry-field input,.entry-field textarea{width:100%;border:1px solid rgba(225,235,246,.17);border-radius:13px;background:rgba(3,8,14,.56);color:#f4f7fb;padding:14px 15px;font:inherit;outline:none}
+.entry-field input:focus,.entry-field textarea:focus{border-color:#d9e1eb;box-shadow:0 0 0 3px rgba(220,230,242,.09)}
+.entry-field input::placeholder,.entry-field textarea::placeholder{color:#768394}
+.entry-primary{width:100%;border:1px solid rgba(245,248,252,.28);border-radius:13px;padding:13px 18px;background:linear-gradient(110deg,#e6ecf4,#8795a6);color:#111923;font:inherit;font-weight:900;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.entry-primary:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(205,218,233,.18)}.entry-primary:disabled{opacity:.55;cursor:wait;transform:none}
+.entry-secondary{border:0;background:transparent;color:#c6d0dc;padding:10px 2px;cursor:pointer;font:inherit;font-size:.8rem}
+.entry-notice{min-height:28px;margin:10px 0 0;color:#e1e7ef;font-size:.78rem;line-height:1.7}.entry-safe{font-size:.72rem;color:#7f8d9d;line-height:1.8;margin:15px 0 0;border-top:1px solid rgba(230,238,248,.09);padding-top:12px}
+.entry-avatar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.entry-avatar{min-width:0;border:1px solid rgba(229,238,248,.13);border-radius:15px;background:rgba(255,255,255,.035);padding:8px;cursor:pointer;display:grid;justify-items:center;gap:7px;color:#dfe6ef;font:inherit;transition:.18s}
+.entry-avatar img{width:min(100%,88px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:2px solid rgba(255,255,255,.15);box-shadow:0 7px 16px rgba(0,0,0,.3)}
+.entry-avatar span{font-size:.72rem;font-weight:800}.entry-avatar small{color:#8593a4;font-size:.62rem}
+.entry-avatar.selected{border-color:#eef3f9;background:rgba(227,235,245,.12);box-shadow:0 0 0 1px rgba(240,245,250,.32),0 8px 28px rgba(205,219,237,.12)}
+.entry-game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 19px}
+.entry-game{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:11px;border:1px solid rgba(230,238,248,.1);background:rgba(255,255,255,.035);font-size:.75rem;color:#cbd4df;cursor:pointer}
+.entry-game input{accent-color:#e4eaf2;width:16px;height:16px;flex:0 0 auto}
+.entry-stage[hidden]{display:none!important}
+.entry-theme{width:36px;height:36px;border-radius:50%;border:1px solid rgba(230,238,248,.2);background:rgba(255,255,255,.06);color:#eef3f9;cursor:pointer;font-size:1rem}
+.entry-theme:hover{background:rgba(255,255,255,.14)}
+@media(max-width:760px){.entry-shell{grid-template-columns:1fr;max-width:530px;gap:12px}.entry-brand{padding:0 8px}.entry-brand h1{font-size:2.45rem;margin:12px 0 8px}.entry-brand p{font-size:.82rem;line-height:1.8;margin:0}.entry-pills{display:none}.entry-card{padding:23px 20px}.entry-logo-mark{width:42px;height:42px}.entry-brand h1 br{display:none}}
+@media(max-width:420px){#entryGate{padding:15px 12px}.entry-avatar-grid{gap:7px}.entry-avatar{padding:6px}.entry-avatar img{width:72px}.entry-card h2{font-size:1.4rem}}
+
+/* Compact language switcher lives outside the crowded navigation toolbar. */
+#languageDock{position:fixed;right:26px;bottom:26px;z-index:100010;direction:rtl}
+#languageDock .language-launch{width:54px;height:54px;border-radius:50%;border:1px solid rgba(230,238,248,.28);background:linear-gradient(145deg,#e6edf5,#8997a8);color:#101923;font-size:1.25rem;cursor:pointer;box-shadow:0 12px 32px rgba(0,0,0,.3),0 0 24px rgba(220,230,242,.13)}
+#languageDock .language-popover{display:none;position:absolute;right:0;bottom:65px;width:190px;padding:13px;border-radius:16px;border:1px solid rgba(230,238,248,.2);background:rgba(17,25,35,.96);box-shadow:0 18px 50px rgba(0,0,0,.4);backdrop-filter:blur(16px)}
+#languageDock.open .language-popover{display:block}#languageDock .language-popover strong{display:block;color:#edf2f8;font-size:.78rem;margin:0 0 8px}
+#languageDock .language-popover select{width:100%;max-width:none;background:#0c131c;color:#eaf0f7;border:1px solid #3a4858;border-radius:10px;padding:10px;font:inherit;font-size:.78rem}
+html[data-theme="light"] #languageDock .language-launch{background:linear-gradient(145deg,#f7f9fc,#aab5c3);border-color:#aab5c3;color:#1b2735}
+html[data-theme="light"] #languageDock .language-popover{background:rgba(246,249,253,.97);border-color:#cbd5e1}html[data-theme="light"] #languageDock .language-popover strong{color:#29384b}html[data-theme="light"] #languageDock .language-popover select{background:white;color:#26364a;border-color:#cbd5e1}
+
+/* Circular profile launcher and a dedicated, isolated profile screen. */
+#profileLauncher{position:fixed;left:26px;bottom:26px;z-index:100009;width:60px;height:60px;border-radius:50%;padding:4px;border:1px solid rgba(235,242,250,.42);background:linear-gradient(145deg,#f3f6fa,#8593a5);box-shadow:0 12px 35px rgba(0,0,0,.42),0 0 28px rgba(230,238,248,.15);cursor:pointer;transition:transform .2s}
+#profileLauncher:hover{transform:translateY(-4px) scale(1.04)}#profileLauncher img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+body.hub-entry-locked #profileLauncher,body.profile-mode #profileLauncher{display:none!important}
+#profilePage{min-height:100svh;padding:clamp(25px,5vw,65px) 18px 100px;background:radial-gradient(ellipse at 50% 0%,rgba(145,160,180,.16),transparent 40%),var(--bg)}
+#profilePage[hidden]{display:none!important}.profile-page-shell{max-width:900px;margin:0 auto}
+.profile-page-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}
+.profile-back{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);padding:10px 15px;font:inherit;cursor:pointer}
+.profile-page-title{font-size:.72rem;letter-spacing:2px;color:var(--muted);font-weight:900}
+.profile-hero-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:25px;padding:clamp(22px,5vw,42px);background:linear-gradient(145deg,var(--panel2),var(--panel));box-shadow:0 24px 70px rgba(0,0,0,.22)}
+.profile-hero-card:before{content:"";position:absolute;width:250px;height:250px;border-radius:50%;left:-100px;top:-110px;border:1px solid rgba(225,234,244,.13);box-shadow:0 0 0 26px rgba(225,234,244,.035),0 0 0 54px rgba(225,234,244,.025)}
+.profile-main-row{position:relative;display:flex;align-items:center;gap:20px}.profile-large-avatar{width:104px;height:104px;object-fit:cover;border-radius:50%;border:3px solid rgba(230,238,248,.6);box-shadow:0 10px 30px rgba(0,0,0,.27)}
+.profile-user-title{margin:0;font-size:clamp(1.4rem,4vw,2rem)}.profile-user-handle{color:var(--muted);font-size:.85rem;direction:ltr;text-align:right;display:block}
+.profile-bio{position:relative;margin:23px 0 0;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
+.profile-favorites{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.profile-fav-chip{background:rgba(145,160,180,.13);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:6px 11px;font-size:.74rem}
+.profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:17px 0}.profile-stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;text-align:center;padding:18px 9px}.profile-stat strong{display:block;font-size:1.4rem}.profile-stat span{color:var(--muted);font-size:.73rem}
+.profile-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.profile-actions button{flex:1;min-width:150px}
+body.profile-mode> .topbar,body.profile-mode> #home,body.profile-mode> #contact,body.profile-mode> footer,body.profile-mode> #rh-community,body.profile-mode> section:not(#profilePage){display:none!important}
+body.profile-mode{overflow-x:hidden}body.profile-mode #profilePage{display:block!important}
+body.profile-mode.hub-entry-locked> :not(#entryGate):not(#languageDock){visibility:hidden!important}
+html[data-theme="light"] #profilePage{background:radial-gradient(ellipse at 50% 0%,rgba(110,130,158,.12),transparent 40%),var(--bg)}
+html[data-theme="light"] .profile-fav-chip{background:#edf2f8;border-color:#d9e1eb;color:#35465c}
+html[data-theme="light"] .profile-back{background:#f1f5fa;border-color:#d4deea;color:#29394f}
+@media(max-width:560px){#languageDock{right:14px;bottom:15px}#profileLauncher{left:14px;bottom:15px;width:54px;height:54px}.profile-page-top{align-items:flex-start}.profile-main-row{align-items:flex-start}.profile-large-avatar{width:78px;height:78px}.profile-stats{gap:7px}.profile-stat{padding:13px 5px}.profile-stat strong{font-size:1.15rem}.profile-stat span{font-size:.64rem}}
+
+/* Remove duplicate account UI: access is through the dedicated entry and left launcher. */
+.account-nav,.account-area,#accountOverlay,#rh-community{display:none!important}
+</style>
+
+<style id="roblox-hub-blue-premium-theme">
+/* ==========================================================
+   ROBLOX HUB — Blue / White premium visual system
+   Inspired by the clarity and storefront hierarchy of major
+   gaming platforms; original styling for Roblox Hub.
+   ========================================================== */
+:root{
+  --bg:#070b12;
+  --panel:#0d1521;
+  --panel2:#111e2d;
+  --text:#edf5ff;
+  --muted:#9baec4;
+  --pink:#73bdff;
+  --cyan:#75c8ff;
+  --purple:#286eb5;
+  --line:rgba(137,190,239,.17);
+  --green:#79d7bd;
+  --blue-strong:#1688ed;
+  --blue-soft:rgba(57,155,244,.14);
+  --surface-shadow:0 22px 65px rgba(0,0,0,.34);
+  color-scheme:dark;
+}
+html[data-theme="light"]{
+  --bg:#f4f8fd;
+  --panel:#ffffff;
+  --panel2:#eaf2fb;
+  --text:#13253a;
+  --muted:#61758e;
+  --pink:#205f9e;
+  --cyan:#176ebd;
+  --purple:#103f70;
+  --line:rgba(31,85,139,.16);
+  --green:#16866b;
+  --blue-strong:#0d65b6;
+  --blue-soft:rgba(30,112,192,.09);
+  --surface-shadow:0 20px 55px rgba(29,70,112,.11);
+  color-scheme:light;
+}
+html{background:var(--bg);scroll-behavior:smooth}
+body{
+  color:var(--text);
+  background:
+    radial-gradient(ellipse at 12% -8%,rgba(40,126,202,.16),transparent 34%),
+    radial-gradient(ellipse at 92% 30%,rgba(65,156,230,.075),transparent 28%),
+    var(--bg);
+  transition:background-color .25s ease,color .25s ease;
+}
+html[data-theme="light"] body{
+  background:
+    radial-gradient(ellipse at 12% -8%,rgba(81,155,220,.13),transparent 34%),
+    radial-gradient(ellipse at 92% 30%,rgba(28,96,166,.055),transparent 28%),
+    var(--bg);
+}
+::selection{background:rgba(55,149,230,.35);color:var(--text)}
+
+/* Removed: animated conic-gradient perimeter lighting. */
+
+/* Navigation: calm, compact and readable. */
+.topbar{
+  background:rgba(7,11,18,.88)!important;
+  border-bottom:1px solid var(--line)!important;
+  box-shadow:0 8px 34px rgba(0,0,0,.14);
+}
+html[data-theme="light"] .topbar{background:rgba(249,252,255,.91)!important;box-shadow:0 8px 28px rgba(35,83,130,.06)}
+.brand{color:var(--text)!important;letter-spacing:.45px}
+.brand-mark{
+  background:linear-gradient(145deg,#e9f5ff 0%,#73baff 45%,#176bb7 100%)!important;
+  color:#071321!important;box-shadow:0 0 0 1px rgba(170,215,255,.25),0 8px 26px rgba(37,129,209,.28)!important;
+}
+.brand small{color:var(--muted)!important}
+.nav-links{color:var(--muted)!important}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--cyan)!important}
+.language-select,.theme-toggle{
+  background:var(--panel)!important;color:var(--text)!important;
+  border:1px solid var(--line)!important;border-radius:12px!important;
+}
+.theme-toggle:hover,.language-select:hover{border-color:rgba(93,177,247,.58)!important}
+.nav-cta,.btn-primary{
+  background:linear-gradient(110deg,#155b9b,#238de0 58%,#79c7ff)!important;
+  color:#fff!important;border:1px solid rgba(180,222,255,.22)!important;
+  box-shadow:0 9px 25px rgba(28,122,203,.23)!important;
+}
+.nav-cta:hover,.btn-primary:hover{box-shadow:0 12px 32px rgba(38,142,229,.34)!important}
+.btn-ghost{background:var(--panel2)!important;border:1px solid var(--line)!important;color:var(--text)!important}
+
+/* Hero and page hierarchy. */
+.hero{padding-top:clamp(48px,7vw,88px)!important;padding-bottom:clamp(38px,6vw,72px)!important}
+.hero:before{background:rgba(37,139,229,.16)!important}
+.hero:after{background:rgba(255,255,255,.045)!important}
+.eyebrow{color:var(--cyan)!important;border-color:rgba(93,177,247,.3)!important;background:var(--blue-soft)!important}
+h1 span{background:linear-gradient(100deg,#f7fbff 0%,#9acfff 48%,#3d9be9 100%)!important;background-clip:text!important;-webkit-background-clip:text!important}
+html[data-theme="light"] h1 span{background:linear-gradient(100deg,#143a60 0%,#176ebd 55%,#4a95d4 100%)!important;background-clip:text!important;-webkit-background-clip:text!important}
+.hero-art{
+  border:1px solid rgba(125,190,246,.23)!important;
+  background:radial-gradient(circle at 50% 40%,rgba(39,133,217,.25),transparent 50%),linear-gradient(145deg,#13283d,#0b1420 65%,#102b45)!important;
+  box-shadow:0 28px 80px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.06)!important;
+}
+.hero-art:before{border-color:rgba(162,213,255,.25)!important;box-shadow:0 0 0 28px rgba(93,177,247,.055),0 0 0 58px rgba(93,177,247,.03)!important}
+.float-tag{background:rgba(7,16,27,.88)!important;border-color:rgba(143,200,250,.24)!important;color:#dceeff!important;backdrop-filter:blur(12px)}
+.tag-one,.tag-two{color:#a8d8ff!important}
+html[data-theme="light"] .hero-art{background:radial-gradient(circle at 50% 40%,rgba(88,160,224,.20),transparent 50%),linear-gradient(145deg,#dcecff,#f5f9ff 65%,#cfe4f9)!important;box-shadow:0 25px 65px rgba(32,87,142,.13)!important}
+html[data-theme="light"] .float-tag{background:rgba(255,255,255,.88)!important;border-color:rgba(28,94,153,.22)!important;color:#173a5d!important}
+.stats{gap:12px!important}
+.stat{background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(59,139,207,.055))!important;border-color:var(--line)!important}
+.stat strong{color:var(--cyan)!important}
+html[data-theme="light"] .stat{background:linear-gradient(145deg,#fff,#edf5fd)!important}
+
+/* Sections and game discovery. */
+section{scroll-margin-top:90px}
+.section-head{margin-bottom:24px!important}
+.section-head h2{color:var(--text)!important;letter-spacing:-.35px}
+.section-kicker{color:var(--cyan)!important;letter-spacing:1.3px!important}
+.toolbar{gap:14px!important}
+.search input{background:var(--panel)!important;color:var(--text)!important;border-color:var(--line)!important}
+.search input:focus{border-color:var(--cyan)!important;box-shadow:0 0 0 3px rgba(68,157,230,.14)!important}
+.filter{background:var(--panel)!important;color:var(--muted)!important;border-color:var(--line)!important}
+.filter.active,.filter:hover{background:var(--blue-soft)!important;border-color:rgba(67,157,231,.64)!important;color:var(--text)!important}
+.games-grid{gap:18px!important}
+.game-card,.mini-card{
+  background:linear-gradient(155deg,var(--panel2),var(--panel))!important;
+  border:1px solid var(--line)!important;border-radius:19px!important;
+  box-shadow:0 7px 22px rgba(0,0,0,.11);
+}
+.game-card:hover,.mini-card:hover{
+  border-color:rgba(87,171,242,.55)!important;
+  box-shadow:0 17px 40px rgba(0,0,0,.23),0 0 24px rgba(47,137,212,.09)!important;
+}
+.game-icon{border-color:rgba(123,190,246,.18)!important}
+.game-card h3{color:var(--text)!important}
+.game-card p,.note{color:var(--muted)!important}
+.genre{color:var(--cyan)!important}
+.rank{background:linear-gradient(100deg,#d8efff,#69b8f5)!important;color:#09213a!important}
+.rank.popular{background:rgba(60,151,223,.13)!important;color:var(--cyan)!important;border-color:rgba(82,167,235,.35)!important}
+.play{background:linear-gradient(105deg,#155b9b,#238de0)!important;color:#fff!important;border-radius:9px!important}
+
+/* News, reviews and comments surfaces. */
+.news-banner,.news-panel,.mini-panel,.review-panel,.comment-form,.comment-list,
+#comments .comment-form,#comments .comment-list{
+  background:linear-gradient(150deg,var(--panel2),var(--panel))!important;
+  color:var(--text)!important;border-color:var(--line)!important;
+}
+.news-banner{border:1px solid var(--line)!important;box-shadow:var(--surface-shadow)!important}
+.news-sq{background:var(--panel)!important;border-color:var(--line)!important;color:var(--text)!important}
+.news-sq:hover{border-color:rgba(83,165,235,.65)!important;box-shadow:0 12px 30px rgba(0,0,0,.18)!important}
+.field input,.field textarea,.field select,
+#comments .field input,#comments .field textarea{
+  background:var(--panel)!important;color:var(--text)!important;border-color:var(--line)!important;
+}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--cyan)!important;box-shadow:0 0 0 3px rgba(58,145,216,.13)!important;outline:none}
+.comment-item,.review-item,.comment-list .comment-item{
+  background:var(--panel)!important;color:var(--text)!important;border-color:var(--line)!important;
+}
+.comment-meta,.review-meta{color:var(--muted)!important}
+.comment-message,.review-item p{color:var(--text)!important}
+.no-comments,.comment-tip{background:var(--panel2)!important;border-color:var(--line)!important;color:var(--muted)!important}
+
+/* Arcade / mini-game area uses the same blue identity, not rainbow accents. */
+.arcade-section{background:linear-gradient(180deg,rgba(18,42,65,.62),rgba(7,12,19,.96))!important;border-color:var(--line)!important}
+.arcade-portal-page{background:radial-gradient(ellipse at 50% 45%,rgba(37,133,215,.20),transparent 44%),linear-gradient(145deg,#07111d,#0a1725 60%,#07101a)!important;border-color:var(--line)!important}
+.portal-kicker,.portal-content h2 span{color:#8bcaff!important}
+.portal-content h2{color:#f4f9ff!important;text-shadow:0 0 24px rgba(71,157,224,.24)!important}
+.portal-content p{color:#a9bfd5!important}
+.portal-ring{border-color:#71c0ff!important;box-shadow:0 0 12px rgba(66,161,237,.65),inset 0 0 18px rgba(66,161,237,.34),0 0 45px rgba(43,131,205,.35)!important}
+.portal-ring-two{border-color:#d8edff!important;box-shadow:0 0 12px rgba(210,237,255,.7),inset 0 0 25px rgba(87,165,226,.25),0 0 55px rgba(67,146,211,.34)!important}
+.portal-core{background:radial-gradient(ellipse,#205b8c 0%,#112e4c 48%,#06121f 82%)!important;box-shadow:inset 0 0 35px rgba(72,170,241,.52),0 0 28px rgba(66,151,218,.4)!important}
+.portal-core b{text-shadow:0 0 14px #72c8ff!important}
+.portal-core small{color:#b9e2ff!important}
+.arcade-games-page{background:var(--bg)!important}
+.arcade-back{background:var(--panel2)!important;border-color:var(--line)!important;color:var(--text)!important}
+.premium-mini-card,.premium-reaction,.premium-drift,.premium-dino,.premium-memory,.premium-balloon,.premium-blaster,.premium-stack{
+  background:radial-gradient(circle at 84% 16%,rgba(64,153,223,.19),transparent 39%),linear-gradient(145deg,#13283d,#0d1725)!important;
+  border:1px solid var(--line)!important;
+}
+html[data-theme="light"] .premium-mini-card,html[data-theme="light"] .premium-reaction,html[data-theme="light"] .premium-drift,
+html[data-theme="light"] .premium-dino,html[data-theme="light"] .premium-memory,html[data-theme="light"] .premium-balloon,
+html[data-theme="light"] .premium-blaster,html[data-theme="light"] .premium-stack{
+  background:radial-gradient(circle at 84% 16%,rgba(52,136,203,.10),transparent 39%),linear-gradient(145deg,#fff,#eaf3fc)!important;
+}
+.premium-card-top,.premium-card-copy small{color:var(--muted)!important}
+.premium-card-copy strong{color:var(--text)!important}
+.premium-card-copy em{color:var(--cyan)!important}
+.premium-card-copy i{background:var(--blue-soft)!important;border-color:var(--line)!important;color:var(--text)!important}
+.mini-overlay{background:rgba(2,8,15,.86)!important}
+.mini-canvas-wrap{border-color:var(--line)!important}
+
+/* Entry gate: premium Steam-like player access, restrained blue highlights. */
+#entryGate{
+  background:
+    radial-gradient(ellipse at 14% 18%,rgba(40,135,214,.24),transparent 37%),
+    radial-gradient(ellipse at 87% 86%,rgba(102,185,248,.13),transparent 35%),
+    rgba(4,9,16,.975)!important;
+  backdrop-filter:blur(20px)!important;
+}
+.entry-logo{color:#f3f8ff!important}
+.entry-logo-mark{
+  background:linear-gradient(145deg,#eef8ff,#83c7ff 49%,#1768aa)!important;
+  color:#071522!important;box-shadow:0 0 34px rgba(77,165,233,.28)!important;
+}
+.entry-brand h1{color:#f4f8ff!important}
+.entry-brand h1 span{background:linear-gradient(105deg,#fff 0%,#a9d8ff 56%,#4e9fdf 100%)!important;background-clip:text!important;-webkit-background-clip:text!important}
+.entry-brand p{color:rgba(220,235,250,.72)!important}
+.entry-pills span{border-color:rgba(132,190,240,.2)!important;background:rgba(60,137,202,.09)!important;color:#c5e2fc!important}
+.entry-card{
+  border-color:rgba(112,179,236,.25)!important;
+  background:linear-gradient(145deg,rgba(17,34,51,.98),rgba(8,17,28,.98))!important;
+  box-shadow:0 32px 100px rgba(0,0,0,.56),0 0 48px rgba(42,133,204,.11)!important;
+}
+.entry-card:before{background:linear-gradient(90deg,transparent,#d8efff 34%,#3998e7 64%,transparent)!important}
+.entry-step-label{color:#8fcaff!important}
+.entry-card h2{color:#f0f7ff!important}
+.entry-card .entry-desc{color:#a9bfd5!important}
+.entry-field label,.entry-field>span{color:#d3e5f6!important}
+.entry-field input,.entry-field textarea{
+  background:rgba(3,10,18,.76)!important;color:#f3f8ff!important;
+  border-color:rgba(132,188,236,.22)!important;
+}
+.entry-field input:focus,.entry-field textarea:focus{border-color:#6bb9f4!important;box-shadow:0 0 0 3px rgba(68,155,224,.17)!important}
+.entry-field input::placeholder,.entry-field textarea::placeholder{color:#708aa4!important}
+.entry-primary{
+  border-color:rgba(190,225,255,.34)!important;
+  background:linear-gradient(105deg,#155b98,#2088d6 56%,#79c6ff)!important;
+  color:#fff!important;box-shadow:0 9px 25px rgba(27,119,191,.25)!important;
+}
+.entry-primary:hover{box-shadow:0 12px 32px rgba(42,148,223,.35)!important}
+.entry-secondary{color:#a8d7ff!important}
+.entry-notice{color:#d7eaff!important}
+.entry-safe{color:#849bb2!important;border-color:rgba(131,181,224,.15)!important}
+.entry-avatar{
+  background:rgba(255,255,255,.035)!important;border-color:rgba(133,186,232,.16)!important;color:#e3f1ff!important;
+}
+.entry-avatar img{border-color:rgba(147,201,248,.22)!important}
+.entry-avatar small{color:#8aa6c1!important}
+.entry-avatar.selected{border-color:#6bb9f4!important;background:rgba(58,144,211,.15)!important;box-shadow:inset 0 0 0 1px rgba(106,184,241,.3),0 8px 26px rgba(35,125,194,.16)!important}
+.entry-game{border-color:rgba(132,188,236,.15)!important;background:rgba(255,255,255,.035)!important;color:#cde0f2!important}
+.entry-game:has(input:checked){border-color:#54a8e9!important;background:rgba(48,135,205,.16)!important;color:#eff8ff!important}
+.entry-game input{accent-color:#399be8!important}
+.entry-theme{border-color:rgba(138,196,245,.28)!important;background:rgba(62,139,203,.12)!important;color:#d9efff!important}
+.entry-theme:hover{background:rgba(62,139,203,.24)!important}
+
+/* Floating profile + language docks and dedicated profile. */
+#profileLauncher{
+  background:linear-gradient(145deg,#eaf6ff,#68b8f4 55%,#155b98)!important;
+  border:2px solid rgba(202,231,255,.86)!important;
+  box-shadow:0 12px 35px rgba(0,0,0,.38),0 0 28px rgba(61,158,229,.28)!important;
+}
+#languageDock .language-launch{
+  background:linear-gradient(145deg,#eaf6ff,#5aacf0 57%,#135b98)!important;
+  border-color:rgba(196,228,255,.55)!important;color:#071a2b!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.32),0 0 24px rgba(60,153,223,.22)!important;
+}
+#languageDock .language-popover{
+  background:rgba(10,21,34,.97)!important;border-color:rgba(112,178,231,.26)!important;
+}
+#languageDock .language-popover strong{color:#e6f3ff!important}
+#languageDock .language-popover select{background:#071321!important;color:#eaf5ff!important;border-color:rgba(112,178,231,.27)!important}
+#profilePage{background:radial-gradient(ellipse at 50% 0%,rgba(46,140,215,.16),transparent 42%),var(--bg)!important}
+.profile-hero-card{background:linear-gradient(145deg,var(--panel2),var(--panel))!important;border-color:var(--line)!important;box-shadow:var(--surface-shadow)!important}
+.profile-large-avatar{border-color:rgba(112,190,247,.65)!important;box-shadow:0 10px 30px rgba(0,0,0,.25),0 0 24px rgba(54,144,211,.17)!important}
+.profile-stat{background:var(--panel)!important;border-color:var(--line)!important}
+.profile-stat strong{color:var(--cyan)!important}
+.profile-fav-chip{background:var(--blue-soft)!important;border-color:var(--line)!important;color:var(--text)!important}
+.profile-back{background:var(--panel2)!important;border-color:var(--line)!important;color:var(--text)!important}
+
+/* General modals and action buttons. */
+.news-overlay,.review-overlay,.modal-overlay{background:rgba(1,7,13,.84)!important;backdrop-filter:blur(13px)}
+.news-panel,.review-panel{background:var(--panel)!important;border-color:var(--line)!important;color:var(--text)!important}
+.mini-close{background:var(--panel2)!important;border-color:var(--line)!important;color:var(--text)!important}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+  outline:2px solid var(--cyan)!important;outline-offset:3px;
+}
+
+/* Light mode is the exact tonal inverse: white surfaces, dark ink, confident blue. */
+html[data-theme="light"] body{color:#172c43}
+html[data-theme="light"] .topbar{color:#17324e}
+html[data-theme="light"] .nav-links{color:#526b84!important}
+html[data-theme="light"] .nav-cta,html[data-theme="light"] .btn-primary{color:#fff!important}
+html[data-theme="light"] .btn-ghost{background:#fff!important;color:#17324e!important;border-color:#d5e2ef!important}
+html[data-theme="light"] .hero-art:before{border-color:rgba(24,91,151,.18)!important}
+html[data-theme="light"] .float-tag{color:#163b60!important}
+html[data-theme="light"] .game-card,html[data-theme="light"] .mini-card,
+html[data-theme="light"] .news-banner,html[data-theme="light"] .news-sq,
+html[data-theme="light"] .comment-item,html[data-theme="light"] .review-item{
+  box-shadow:0 9px 26px rgba(34,83,131,.075)!important;
+}
+html[data-theme="light"] .game-card h3,html[data-theme="light"] .section-head h2{color:#17324e!important}
+html[data-theme="light"] .game-card p,html[data-theme="light"] .note{color:#61758e!important}
+html[data-theme="light"] .entry-logo{color:#183653!important}
+html[data-theme="light"] #entryGate{
+  background:
+    radial-gradient(ellipse at 14% 18%,rgba(64,142,208,.17),transparent 37%),
+    radial-gradient(ellipse at 87% 86%,rgba(20,73,125,.09),transparent 35%),
+    rgba(246,250,255,.985)!important;
+}
+html[data-theme="light"] .entry-logo{color:#17324e!important}
+html[data-theme="light"] .entry-logo-mark{background:linear-gradient(145deg,#163e65,#287fc3 52%,#a7d7ff)!important;color:#fff!important}
+html[data-theme="light"] .entry-brand h1{color:#15324f!important}
+html[data-theme="light"] .entry-brand h1 span{background:linear-gradient(105deg,#173b60,#176ebd 58%,#4d91cb)!important;background-clip:text!important;-webkit-background-clip:text!important}
+html[data-theme="light"] .entry-brand p{color:#5e748d!important}
+html[data-theme="light"] .entry-pills span{background:rgba(25,102,169,.055)!important;border-color:rgba(31,97,154,.16)!important;color:#365c7e!important}
+html[data-theme="light"] .entry-card{background:linear-gradient(145deg,#fff,#edf5fd)!important;border-color:#cbdcec!important;box-shadow:0 30px 80px rgba(39,83,128,.15),0 0 35px rgba(49,127,194,.08)!important}
+html[data-theme="light"] .entry-step-label{color:#276da9!important}
+html[data-theme="light"] .entry-card h2{color:#17334f!important}
+html[data-theme="light"] .entry-card .entry-desc{color:#657b93!important}
+html[data-theme="light"] .entry-field label,html[data-theme="light"] .entry-field>span{color:#2b4968!important}
+html[data-theme="light"] .entry-field input,html[data-theme="light"] .entry-field textarea{background:#fff!important;color:#17334f!important;border-color:#d1dfed!important}
+html[data-theme="light"] .entry-field input::placeholder,html[data-theme="light"] .entry-field textarea::placeholder{color:#8798aa!important}
+html[data-theme="light"] .entry-primary{background:linear-gradient(105deg,#174f82,#1978c2 56%,#4f9bd7)!important;color:#fff!important}
+html[data-theme="light"] .entry-secondary{color:#1a70b8!important}
+html[data-theme="light"] .entry-notice{color:#244765!important}
+html[data-theme="light"] .entry-safe{color:#71869b!important;border-color:#d9e4ef!important}
+html[data-theme="light"] .entry-avatar{background:#f8fbff!important;border-color:#d6e2ee!important;color:#203f5e!important}
+html[data-theme="light"] .entry-avatar small{color:#6f849a!important}
+html[data-theme="light"] .entry-avatar.selected{background:#e5f2ff!important;border-color:#287fc3!important;box-shadow:inset 0 0 0 1px rgba(40,127,195,.18),0 7px 22px rgba(41,116,177,.11)!important}
+html[data-theme="light"] .entry-game{background:#f8fbff!important;border-color:#dbe6f1!important;color:#34536f!important}
+html[data-theme="light"] .entry-game:has(input:checked){background:#e8f3ff!important;border-color:#428dca!important;color:#17466f!important}
+html[data-theme="light"] .entry-theme{background:#edf5fd!important;border-color:#cbddec!important;color:#194f7e!important}
+html[data-theme="light"] #languageDock .language-launch{background:linear-gradient(145deg,#173f66,#287fc3 58%,#a8d8ff)!important;color:#fff!important;border-color:#b7d3ec!important}
+html[data-theme="light"] #languageDock .language-popover{background:rgba(255,255,255,.97)!important;border-color:#d1dfed!important}
+html[data-theme="light"] #languageDock .language-popover strong{color:#173a5c!important}
+html[data-theme="light"] #languageDock .language-popover select{background:#fff!important;color:#1b3c5c!important;border-color:#d1dfed!important}
+html[data-theme="light"] #profileLauncher{background:linear-gradient(145deg,#173f66,#287fc3 58%,#a8d8ff)!important;border-color:#b7d3ec!important}
+html[data-theme="light"] .profile-hero-card{background:linear-gradient(145deg,#fff,#edf5fd)!important}
+html[data-theme="light"] .profile-stat{background:#fff!important;border-color:#dbe6f1!important}
+html[data-theme="light"] .profile-stat strong{color:#176ebd!important}
+html[data-theme="light"] .profile-back{background:#fff!important;border-color:#d2dfec!important;color:#254866!important}
+html[data-theme="light"] .news-overlay,html[data-theme="light"] .review-overlay,html[data-theme="light"] .modal-overlay{background:rgba(18,43,68,.34)!important}
+html[data-theme="light"] .news-panel,html[data-theme="light"] .review-panel{background:#fff!important;border-color:#d7e3ef!important;color:#17324e!important}
+html[data-theme="light"] .mini-overlay{background:rgba(19,42,65,.42)!important}
+
+@media(max-width:760px){
+  .hero{padding-top:40px!important}
+  .hero-grid{gap:24px!important}
+  .games-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .section-head{align-items:flex-start!important;flex-direction:column!important}
+}
+@media(max-width:520px){
+  .container{padding-inline:15px!important}
+  .games-grid{gap:11px!important}
+  .game-card{padding:12px!important}
+  .hero-art{min-height:220px!important}
+  .stats{gap:8px!important}
+  .stat{padding:10px 8px!important}
+  .stat strong{font-size:1.08rem!important}
+  #profileLauncher{width:54px!important;height:54px!important;left:14px!important;bottom:15px!important}
+  #languageDock{right:14px!important;bottom:15px!important}
+  body.hub-entry-locked #languageDock{left:14px!important;right:auto!important;top:14px!important;bottom:auto!important}
+  body.hub-entry-locked #languageDock .language-popover{left:0!important;right:auto!important;top:65px!important;bottom:auto!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+</style>
+
+<style id="roblox-hub-minimal-login-fix">
+/* Minimal username gate — inspired by the clean, focused reference */
+.account-panel:has(#authLoginStep:not([hidden])){
+  width:min(100%,390px);
+  max-height: min(90svh,420px);
+  padding:34px 30px 30px;
+  border-radius:18px;
+  background:rgba(13,19,29,.97);
+  border:1px solid rgba(137,174,220,.2);
+  box-shadow:0 24px 90px rgba(0,0,0,.48),0 0 34px rgba(61,139,230,.07);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.account-panel:has(#authLoginStep:not([hidden])) > .account-brand,
+.account-panel:has(#authLoginStep:not([hidden])) > #accountTitle,
+.account-panel:has(#authLoginStep:not([hidden])) > .account-subtitle,
+.account-panel:has(#authLoginStep:not([hidden])) > .account-legal,
+.account-panel:has(#authLoginStep:not([hidden])) > #accountClose{
+  display:none!important;
+}
+.minimal-login{width:100%;margin:0}
+.minimal-login .field{gap:12px;margin:0 0 14px}
+.minimal-login-title{
+  display:block;
+  color:#f2f6fc;
+  font-size:1.05rem;
+  font-weight:650;
+  letter-spacing:-.02em;
+  text-align:center;
+  margin-bottom:4px;
+}
+.account-panel .minimal-login input{
+  height:50px;
+  padding:0 15px;
+  text-align:center;
+  border-radius:10px;
+  background:#090f18;
+  border:1px solid rgba(139,166,198,.24);
+  color:#f5f8fc;
+  outline:none;
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+.account-panel .minimal-login input:focus{
+  border-color:#4b9cff;
+  box-shadow:0 0 0 3px rgba(75,156,255,.13);
+}
+.account-panel .minimal-login input::placeholder{color:#758399}
+.minimal-login .account-submit{
+  min-height:46px;
+  margin:0;
+  border-radius:10px;
+  background:#2477d4;
+  box-shadow:0 5px 18px rgba(36,119,212,.18);
+  font-weight:650;
+}
+.account-panel:has(#authLoginStep:not([hidden])) .account-error{
+  min-height:0;
+  margin:8px 0 0;
+  text-align:center;
+}
+.account-panel:has(#authLoginStep:not([hidden])) .account-error:empty{display:none}
+html[data-theme="light"] .account-panel:has(#authLoginStep:not([hidden])){
+  background:rgba(255,255,255,.98);
+  border-color:rgba(45,91,150,.18);
+  box-shadow:0 24px 80px rgba(29,54,89,.16),0 0 30px rgba(57,116,200,.07);
+}
+html[data-theme="light"] .minimal-login-title{color:#17263a}
+html[data-theme="light"] .account-panel .minimal-login input{
+  background:#f7f9fc;
+  color:#17263a;
+  border-color:#d5dfec;
+}
+html[data-theme="light"] .account-panel .minimal-login input::placeholder{color:#8391a4}
+@media(max-width:480px){
+  .account-panel:has(#authLoginStep:not([hidden])){width:min(100%,350px);padding:28px 22px;border-radius:16px}
+}
+</style>
+<style id="roblox-hub-obsidian-white-avatar">
+/* Obsidian black + moving white light. Avatars are native emoji: no image assets. */
+:root{
+  --bg:#020304!important;
+  --panel:#080a0d!important;
+  --panel2:#0d1015!important;
+  --text:#f5f7fa!important;
+  --muted:#a2aab5!important;
+  --line:rgba(226,234,244,.13)!important;
+  --cyan:#e9f2ff!important;
+  --pink:#dce8f7!important;
+  --blue-strong:#dceaff!important;
+  --blue-soft:rgba(220,234,255,.09)!important;
+  --surface-shadow:0 24px 75px rgba(0,0,0,.62)!important;
+}
+html[data-theme="dark"] body{
+  background:
+    radial-gradient(ellipse at 50% -25%,rgba(255,255,255,.075),transparent 42%),
+    radial-gradient(ellipse at 0% 50%,rgba(184,205,232,.035),transparent 32%),
+    #020304!important;
+}
+/* Removed: dark-mode rotating white perimeter. */
+html[data-theme="dark"] .topbar{
+  background:rgba(2,3,4,.94)!important;
+  border-color:rgba(255,255,255,.11)!important;
+}
+html[data-theme="dark"] .entry-card,
+html[data-theme="dark"] .profile-hero-card,
+html[data-theme="dark"] .game-card,
+html[data-theme="dark"] .mini-card,
+html[data-theme="dark"] .news-panel,
+html[data-theme="dark"] .review-panel{
+  background:linear-gradient(150deg,#0c0f14,#050608)!important;
+  border-color:rgba(235,242,250,.14)!important;
+  box-shadow:0 24px 75px rgba(0,0,0,.58),0 0 24px rgba(255,255,255,.025)!important;
+}
+html[data-theme="dark"] .entry-primary,
+html[data-theme="dark"] .btn-primary{
+  background:linear-gradient(110deg,#e9eef5,#aeb9c8)!important;
+  color:#080b10!important;
+  border:1px solid rgba(255,255,255,.8)!important;
+  box-shadow:0 8px 28px rgba(255,255,255,.12)!important;
+}
+html[data-theme="dark"] .entry-primary:hover,
+html[data-theme="dark"] .btn-primary:hover{
+  box-shadow:0 10px 34px rgba(255,255,255,.2)!important;
+}
+html[data-theme="dark"] .entry-avatar{
+  background:linear-gradient(145deg,#0d1117,#06080b)!important;
+  border-color:rgba(255,255,255,.13)!important;
+}
+html[data-theme="dark"] .entry-avatar.selected{
+  background:linear-gradient(145deg,#171d26,#090c11)!important;
+  border-color:#f4f7fb!important;
+  box-shadow:0 0 0 1px rgba(255,255,255,.5),0 0 24px rgba(255,255,255,.1)!important;
+}
+.avatar-glyph{
+  display:grid;place-items:center;width:76px;height:76px;border-radius:50%;
+  font-size:42px;line-height:1;
+  background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.17),rgba(255,255,255,.025) 65%);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:inset 0 1px 8px rgba(255,255,255,.06),0 8px 20px rgba(0,0,0,.25);
+}
+.launcher-emoji{display:grid;place-items:center;width:100%;height:100%;font-size:30px;line-height:1}
+.profile-large-avatar{
+  display:grid;place-items:center;flex:0 0 auto;
+  background:radial-gradient(circle at 35% 25%,#242b35,#080a0e 70%)!important;
+  font-size:58px;line-height:1;
+}
+html[data-theme="light"] .avatar-glyph{
+  background:radial-gradient(circle at 35% 25%,#fff,#e8eef5 72%);
+  border-color:rgba(27,48,74,.13);
+  box-shadow:inset 0 1px 8px rgba(255,255,255,.8),0 8px 20px rgba(25,48,77,.09);
+}
+html[data-theme="light"] .profile-large-avatar{
+  background:radial-gradient(circle at 35% 25%,#fff,#e8eef5 70%)!important;
+}
+@media(max-width:420px){.avatar-glyph{width:64px;height:64px;font-size:36px}}
+</style>
+
+<style id="roblox-hub-static-obsidian-navy-glow">
+/* Dark mode: true black canvas with static navy light only at the top and side edges. */
+html:not([data-theme="light"]){
+  --bg:#000000!important;
+  --panel:#050608!important;
+  --panel2:#090c12!important;
+  --text:#f4f7fb!important;
+  --muted:#a5afbd!important;
+  --line:rgba(150,174,211,.16)!important;
+  --cyan:#dceaff!important;
+  --pink:#c7d9f2!important;
+}
+html:not([data-theme="light"]) body{
+  background:
+    radial-gradient(ellipse 72% 38% at 50% -12%,rgba(22,42,88,.48),transparent 74%),
+    radial-gradient(ellipse 34% 60% at -7% 28%,rgba(18,37,80,.36),transparent 74%),
+    radial-gradient(ellipse 34% 60% at 107% 28%,rgba(18,37,80,.36),transparent 74%),
+    #000000!important;
+  background-attachment:fixed!important;
+}
+/* The old conic-gradient orbit caused the moving line around the screen. */
+body::before,body::after{
+  content:none!important;
+  display:none!important;
+  animation:none!important;
+  box-shadow:none!important;
+}
+html:not([data-theme="light"]) #entryGate{
+  background:
+    radial-gradient(ellipse 72% 38% at 50% -12%,rgba(22,42,88,.48),transparent 74%),
+    radial-gradient(ellipse 34% 60% at -7% 28%,rgba(18,37,80,.36),transparent 74%),
+    radial-gradient(ellipse 34% 60% at 107% 28%,rgba(18,37,80,.36),transparent 74%),
+    #000000!important;
+  backdrop-filter:none!important;
+}
+html:not([data-theme="light"]) .topbar{
+  background:rgba(0,0,0,.94)!important;
+  border-bottom-color:rgba(117,151,203,.17)!important;
+}
+html:not([data-theme="light"]) .entry-card,
+html:not([data-theme="light"]) .profile-hero-card,
+html:not([data-theme="light"]) .game-card,
+html:not([data-theme="light"]) .mini-card,
+html:not([data-theme="light"]) .news-panel,
+html:not([data-theme="light"]) .review-panel{
+  background:#050608!important;
+  border-color:rgba(117,151,203,.19)!important;
+  box-shadow:0 22px 65px rgba(0,0,0,.62),0 0 24px rgba(20,43,91,.09)!important;
+}
+html:not([data-theme="light"]) .entry-card:before{opacity:.28!important;background:linear-gradient(90deg,transparent,#6f8fbe,transparent)!important}
+html:not([data-theme="light"]) #profilePage{
+  background:
+    radial-gradient(ellipse 72% 38% at 50% -12%,rgba(22,42,88,.40),transparent 74%),
+    radial-gradient(ellipse 34% 60% at -7% 28%,rgba(18,37,80,.30),transparent 74%),
+    radial-gradient(ellipse 34% 60% at 107% 28%,rgba(18,37,80,.30),transparent 74%),
+    #000000!important;
+}
+html:not([data-theme="light"]) footer{background:#000!important;border-top-color:rgba(117,151,203,.14)!important}
+</style>
+
 </head>
 <body>
   <header class="topbar">
@@ -1710,10 +2365,12 @@ body.arcade-mode .account-area,body.arcade-mode #contact{display:none!important}
         <h2 id="accountTitle">حساب بازیکن</h2>
         <p class="account-subtitle">ثبت‌نام فقط با یک نام کاربری؛ بدون رمز عبور و ایمیل</p>
 
-        <div id="authLoginStep">
-          <label class="field"><span>نام کاربری</span><input id="loginUsername" type="text" autocomplete="username" maxlength="20" placeholder="۳ تا ۲۰ حرف انگلیسی، عدد یا _" dir="ltr"></label>
-          <button class="btn btn-primary account-submit" id="loginSubmit" type="button">ساخت حساب با این نام</button>
-          <p class="account-note">بعد از ساخت حساب، ورود در همین مرورگر به‌صورت خودکار حفظ می‌شود. برای امنیت، صرف دانستن نام کاربری برای ورود از دستگاه دیگر کافی نیست.</p>
+        <div id="authLoginStep" class="minimal-login">
+          <label class="field" for="loginUsername">
+            <span class="minimal-login-title">نام کاربری انتخاب کنید</span>
+            <input id="loginUsername" type="text" autocomplete="username" maxlength="20" placeholder="نام کاربری" dir="ltr" aria-label="نام کاربری">
+          </label>
+          <button class="btn btn-primary account-submit" id="loginSubmit" type="button">ادامه</button>
         </div>
 
         <div id="profileStep" hidden>
@@ -3633,7 +4290,7 @@ const gameCoverArt = {"Steal An Egg":"data:image/webp;base64,UklGRjqaAABXRUJQVlA
       toggle.setAttribute('aria-label', (activeLanguage() === 'fa' ? 'تغییر به ' : 'Switch to ') + nextLabel);
       toggle.title = nextLabel;
       toggle.setAttribute('aria-pressed', String(isLight));
-      if (themeMeta) themeMeta.setAttribute('content', isLight ? '#f3f6fc' : '#101225');
+      if (themeMeta) themeMeta.setAttribute('content', isLight ? '#f3f6fc' : '#000000');
       if (persist) {
         try { localStorage.setItem('robloxHubTheme', safeTheme); } catch (_) {}
       }
@@ -3899,6 +4556,305 @@ const gameCoverArt = {"Steal An Egg":"data:image/webp;base64,UklGRjqaAABXRUJQVlA
  $('rh-post-btn').onclick=async()=>{try{await call('/posts',{method:'POST',body:JSON.stringify({body:$('rh-post-body').value})});$('rh-post-body').value='';$('rh-action-msg').textContent='پست منتشر شد.';feed();}catch(e){$('rh-action-msg').textContent=e.message;}};
  $('rh-admin-btn').onclick=async()=>{try{const d=await call('/admin-stats',{headers:{'X-Admin-Key':$('rh-admin-key').value}});$('rh-admin-result').textContent='کل کاربران: '+d.totalUsers+'\\nکاربران امروز: '+d.todayUsers+'\\nپست‌های امروز: '+d.todayPosts;}catch(e){$('rh-admin-result').textContent=e.message;}};
  restore();feed();
+})();
+</script>
+
+
+
+<!-- Username-first entry gate -->
+<div id="entryGate" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
+  <div class="entry-shell">
+    <div class="entry-brand">
+      <div class="entry-logo"><span class="entry-logo-mark">▣</span><span>ROBLOX HUB<br><small style="font-weight:500;letter-spacing:0;color:#a6b2c1">PLAYER ACCESS SYSTEM</small></span></div>
+      <h1 id="entryTitle"><span data-rh-i18n="entryTitleA">اول وارد شو،</span><br><span data-rh-i18n="entryTitleB">بعد بازی را شروع کن.</span></h1>
+      <p data-rh-i18n="entryBrandDesc">برای ورود به دنیای Roblox Hub فقط نام کاربری خودت را وارد کن. بعد از آن می‌توانی آواتار، معرفی کوتاه و بازی‌های محبوبت را انتخاب کنی.</p>
+      <div class="entry-pills"><span data-rh-i18n="pillProfile">✦ پروفایل بازیکن</span><span data-rh-i18n="pillGames">◈ بازی‌های محبوب</span><span data-rh-i18n="pillCommunity">◉ جامعه گیمرها</span></div>
+    </div>
+    <div class="entry-card">
+      <div class="entry-card-head"><span class="entry-step-label" id="entryStepLabel">PLAYER ACCESS / 01</span><button type="button" class="entry-theme" id="gateThemeSwitch" aria-label="تغییر پوسته">◐</button></div>
+      <section class="entry-stage" id="entryUsernameStage">
+        <div class="entry-step-label" data-rh-i18n="welcomeBack">WELCOME BACK</div>
+        <h2 data-rh-i18n="gateHeading">ورود به حساب بازیکن</h2>
+        <p class="entry-desc" data-rh-i18n="gateDesc">نام کاربری خود را وارد کن تا وارد Roblox Hub شوی.</p>
+        <form id="entryUsernameForm">
+          <div class="entry-field"><label for="entryUsername" data-rh-i18n="usernameLabel">نام کاربری</label><input id="entryUsername" name="username" type="text" autocomplete="username" maxlength="20" minlength="3" pattern="[A-Za-z0-9_]{3,20}" data-rh-placeholder="usernamePlaceholder" placeholder="۳ تا ۲۰ حرف انگلیسی، عدد یا _" dir="ltr" required></div>
+          <button class="entry-primary" id="entryContinue" type="submit" data-rh-i18n="continueBtn">ورود به سایت ←</button>
+        </form>
+        <p class="entry-safe" data-rh-i18n="usernameSafe">نام کاربری عمومی است. از نام واقعی یا اطلاعات شخصی استفاده نکن. ورود بدون رمز فقط در همین مرورگر قابل بازیابی است.</p>
+      </section>
+      <section class="entry-stage" id="entryProfileStage" hidden>
+        <div class="entry-step-label">PLAYER PROFILE / 02</div>
+        <h2 data-rh-i18n="profileSetupHeading">پروفایلت را بساز</h2>
+        <p class="entry-desc" data-rh-i18n="profileSetupDesc">یک آواتار انتخاب کن، کمی درباره خودت بنویس و بازی‌های محبوبت را تیک بزن.</p>
+        <div class="entry-avatar-grid" id="entryAvatarChoices">
+          <button type="button" class="entry-avatar selected" data-avatar="🧊"><span class="avatar-glyph" aria-hidden="true">🧊</span><span data-rh-i18n="avatarIce">یخی</span><small>ICE</small></button>
+          <button type="button" class="entry-avatar" data-avatar="🚀"><span class="avatar-glyph" aria-hidden="true">🚀</span><span data-rh-i18n="avatarSpace">فضایی</span><small>SPACE</small></button>
+          <button type="button" class="entry-avatar" data-avatar="🐉"><span class="avatar-glyph" aria-hidden="true">🐉</span><span data-rh-i18n="avatarDragon">اژدها</span><small>DRAGON</small></button>
+          <button type="button" class="entry-avatar" data-avatar="🦊"><span class="avatar-glyph" aria-hidden="true">🦊</span><span data-rh-i18n="avatarFox">روباه</span><small>FOX</small></button>
+          <button type="button" class="entry-avatar" data-avatar="👾"><span class="avatar-glyph" aria-hidden="true">👾</span><span data-rh-i18n="avatarPixel">پیکسلی</span><small>PIXEL</small></button>
+          <button type="button" class="entry-avatar" data-avatar="🛡️"><span class="avatar-glyph" aria-hidden="true">🛡️</span><span data-rh-i18n="avatarGuardian">نگهبان</span><small>GUARDIAN</small></button>
+        </div>
+        <div class="entry-field"><label for="entryBio" data-rh-i18n="bioLabel">درباره من</label><textarea id="entryBio" maxlength="180" rows="2" data-rh-placeholder="bioPlaceholder" placeholder="یک معرفی کوتاه بنویس..."></textarea></div>
+        <div class="entry-field"><span data-rh-i18n="favoritesLabel">بازی‌های موردعلاقه‌ات را انتخاب کن</span></div>
+        <div class="entry-game-grid" id="entryGameChoices">
+          <label class="entry-game"><input type="checkbox" value="Brookhaven RP">Brookhaven RP</label>
+          <label class="entry-game"><input type="checkbox" value="Blox Fruits">Blox Fruits</label>
+          <label class="entry-game"><input type="checkbox" value="Adopt Me!">Adopt Me!</label>
+          <label class="entry-game"><input type="checkbox" value="Dress To Impress">Dress To Impress</label>
+          <label class="entry-game"><input type="checkbox" value="Tower of Hell">Tower of Hell</label>
+          <label class="entry-game"><input type="checkbox" value="Fish It!">Fish It!</label>
+          <label class="entry-game"><input type="checkbox" value="Pet Simulator 99">Pet Simulator 99</label>
+          <label class="entry-game"><input type="checkbox" value="Blade Ball">Blade Ball</label>
+        </div>
+        <button class="entry-primary" id="entrySaveProfile" type="button" data-rh-i18n="finishBtn">ذخیره و ورود به سایت</button>
+        <button class="entry-secondary" id="entryBackToUsername" type="button" data-rh-i18n="backBtn">بازگشت</button>
+      </section>
+      <p class="entry-notice" id="entryNotice" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<button id="profileLauncher" type="button" title="پروفایل من" aria-label="باز کردن پروفایل"><span id="profileLauncherAvatar" class="launcher-emoji" aria-hidden="true">🧊</span></button>
+
+<section id="profilePage" hidden aria-label="پروفایل بازیکن">
+  <div class="profile-page-shell">
+    <div class="profile-page-top"><button class="profile-back" id="backHomeFromProfile" type="button">← بازگشت به صفحه اصلی</button><span class="profile-page-title">ROBLOX HUB / PLAYER SPACE</span></div>
+    <div class="profile-hero-card">
+      <div class="profile-main-row"><div id="profilePageAvatar" class="profile-large-avatar" role="img" aria-label="آواتار پروفایل">🧊</div><div><h1 id="profilePageName" class="profile-user-title">Player</h1><span id="profilePageHandle" class="profile-user-handle">@player</span></div></div>
+      <p class="profile-bio" id="profilePageBio">هنوز بیوگرافی ثبت نشده است.</p>
+      <div class="profile-favorites" id="profilePageFavorites"></div>
+      <div class="profile-actions"><button class="btn btn-primary" id="editProfileFromPage" type="button">ویرایش پروفایل</button></div>
+    </div>
+    <div class="profile-stats">
+      <div class="profile-stat"><strong id="profilePageComments">۰</strong><span data-rh-i18n="statsComments">دیدگاه‌ها</span></div>
+      <div class="profile-stat"><strong id="profilePageReviews">۰</strong><span data-rh-i18n="statsReviews">نظرهای بازی</span></div>
+      <div class="profile-stat"><strong id="profilePagePosts">۰</strong><span data-rh-i18n="statsPosts">پست‌های جامعه</span></div>
+    </div>
+  </div>
+</section>
+
+
+<script id="roblox-hub-entry-controller">
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const API = (typeof API_BASE === 'string' ? API_BASE : '').replace(/\/$/, '') + '/api/community';
+  const AVATARS = new Set(['🧊','🚀','🐉','🦊','👾','🛡️']);
+  const GAME_LABELS = {
+    fa:{entryTitleA:'اول وارد شو،',entryTitleB:'بعد بازی را شروع کن.',entryBrandDesc:'برای ورود به دنیای Roblox Hub فقط نام کاربری خودت را وارد کن. بعد از آن می‌توانی آواتار، معرفی کوتاه و بازی‌های محبوبت را انتخاب کنی.',pillProfile:'✦ پروفایل بازیکن',pillGames:'◈ بازی‌های محبوب',pillCommunity:'◉ جامعه گیمرها',welcomeBack:'WELCOME BACK',usernamePlaceholder:'۳ تا ۲۰ حرف انگلیسی، عدد یا _',bioPlaceholder:'یک معرفی کوتاه بنویس...',statsComments:'دیدگاه‌ها',statsReviews:'نظرهای بازی',statsPosts:'پست‌های جامعه',gateHeading:'ورود به حساب بازیکن',gateDesc:'نام کاربری خود را وارد کن تا وارد Roblox Hub شوی.',usernameLabel:'نام کاربری',continueBtn:'ورود به سایت ←',usernameSafe:'نام کاربری عمومی است. از نام واقعی یا اطلاعات شخصی استفاده نکن. چون ورود فقط با نام کاربری است، این حساب فقط روی مرورگرِ ثبت‌نام‌شده بازیابی می‌شود.',profileSetupHeading:'پروفایلت را بساز',profileSetupDesc:'یک آواتار انتخاب کن، کمی درباره خودت بنویس و بازی‌های محبوبت را تیک بزن.',avatarIce:'یخی',avatarSpace:'فضایی',avatarDragon:'اژدها',avatarFox:'روباه',avatarPixel:'پیکسلی',avatarGuardian:'نگهبان',bioLabel:'درباره من',favoritesLabel:'بازی‌های موردعلاقه‌ات را انتخاب کن',finishBtn:'ذخیره و ورود به سایت',backBtn:'بازگشت',homeBack:'← بازگشت به صفحه اصلی',editProfile:'ویرایش پروفایل',emptyBio:'هنوز بیوگرافی ثبت نشده است.',emptyFavorites:'هنوز بازی موردعلاقه‌ای انتخاب نشده است.',langTitle:'انتخاب زبان'},
+    en:{entryTitleA:'Enter first,',entryTitleB:'then start playing.',entryBrandDesc:'Enter your username to access Roblox Hub. Then choose an avatar, add a short bio, and select your favorite games.',pillProfile:'✦ Player profile',pillGames:'◈ Favorite games',pillCommunity:'◉ Gaming community',welcomeBack:'WELCOME BACK',usernamePlaceholder:'3–20 letters, numbers, or _',bioPlaceholder:'Write a short introduction...',statsComments:'Comments',statsReviews:'Game reviews',statsPosts:'Community posts',gateHeading:'Player sign in',gateDesc:'Enter your username to continue to Roblox Hub.',usernameLabel:'Username',continueBtn:'Continue to site →',usernameSafe:'Your username is public. Do not use your real name or personal information. Username-only access can be restored only in the browser used to create the account.',profileSetupHeading:'Build your player profile',profileSetupDesc:'Choose an avatar, write a short bio, and tick your favorite games.',avatarIce:'Ice',avatarSpace:'Space',avatarDragon:'Dragon',avatarFox:'Fox',avatarPixel:'Pixel',avatarGuardian:'Guardian',bioLabel:'About me',favoritesLabel:'Choose your favorite games',finishBtn:'Save and enter the site',backBtn:'Back',homeBack:'← Back to home',editProfile:'Edit profile',emptyBio:'No bio added yet.',emptyFavorites:'No favorite games selected yet.',langTitle:'Choose language'},
+    de:{entryTitleA:'Melde dich zuerst an,',entryTitleB:'und starte dann dein Spiel.',entryBrandDesc:'Gib deinen Benutzernamen ein, um Roblox Hub zu öffnen. Wähle anschließend einen Avatar, schreibe eine kurze Bio und markiere deine Lieblingsspiele.',pillProfile:'✦ Spielerprofil',pillGames:'◈ Lieblingsspiele',pillCommunity:'◉ Gaming-Community',welcomeBack:'WILLKOMMEN ZURÜCK',usernamePlaceholder:'3–20 Buchstaben, Zahlen oder _',bioPlaceholder:'Schreibe eine kurze Vorstellung...',statsComments:'Kommentare',statsReviews:'Spielbewertungen',statsPosts:'Community-Beiträge',gateHeading:'Spieler-Anmeldung',gateDesc:'Gib deinen Benutzernamen ein, um Roblox Hub zu öffnen.',usernameLabel:'Benutzername',continueBtn:'Weiter zur Website →',usernameSafe:'Dein Benutzername ist öffentlich. Verwende keine persönlichen Daten. Der Zugang ohne Passwort kann nur im Browser wiederhergestellt werden, in dem das Konto erstellt wurde.',profileSetupHeading:'Erstelle dein Spielerprofil',profileSetupDesc:'Wähle einen Avatar, schreibe eine kurze Bio und markiere deine Lieblingsspiele.',avatarIce:'Eis',avatarSpace:'Weltraum',avatarDragon:'Drache',avatarFox:'Fuchs',avatarPixel:'Pixel',avatarGuardian:'Wächter',bioLabel:'Über mich',favoritesLabel:'Wähle deine Lieblingsspiele',finishBtn:'Speichern und eintreten',backBtn:'Zurück',homeBack:'← Zur Startseite',editProfile:'Profil bearbeiten',emptyBio:'Noch keine Bio vorhanden.',emptyFavorites:'Keine Lieblingsspiele ausgewählt.',langTitle:'Sprache wählen'},
+    fr:{entryTitleA:'Connecte-toi d’abord,',entryTitleB:'puis commence à jouer.',entryBrandDesc:'Saisis ton nom d’utilisateur pour accéder à Roblox Hub. Choisis ensuite un avatar, ajoute une courte bio et sélectionne tes jeux préférés.',pillProfile:'✦ Profil joueur',pillGames:'◈ Jeux favoris',pillCommunity:'◉ Communauté gaming',welcomeBack:'BON RETOUR',usernamePlaceholder:'3 à 20 lettres, chiffres ou _',bioPlaceholder:'Écris une courte présentation...',statsComments:'Commentaires',statsReviews:'Avis sur les jeux',statsPosts:'Publications',gateHeading:'Connexion joueur',gateDesc:'Saisis ton nom d’utilisateur pour entrer dans Roblox Hub.',usernameLabel:'Nom d’utilisateur',continueBtn:'Entrer sur le site →',usernameSafe:'Ton nom d’utilisateur est public. N’utilise pas ton vrai nom ni des informations personnelles. L’accès sans mot de passe ne peut être restauré que dans le navigateur utilisé lors de la création du compte.',profileSetupHeading:'Crée ton profil joueur',profileSetupDesc:'Choisis un avatar, écris une courte bio et coche tes jeux préférés.',avatarIce:'Glace',avatarSpace:'Espace',avatarDragon:'Dragon',avatarFox:'Renard',avatarPixel:'Pixel',avatarGuardian:'Gardien',bioLabel:'À propos de moi',favoritesLabel:'Choisis tes jeux préférés',finishBtn:'Enregistrer et entrer',backBtn:'Retour',homeBack:'← Retour à l’accueil',editProfile:'Modifier le profil',emptyBio:'Aucune bio pour le moment.',emptyFavorites:'Aucun jeu favori sélectionné.',langTitle:'Choisir la langue'},
+    es:{entryTitleA:'Primero inicia sesión,',entryTitleB:'después empieza a jugar.',entryBrandDesc:'Escribe tu nombre de usuario para acceder a Roblox Hub. Después elige un avatar, añade una breve biografía y selecciona tus juegos favoritos.',pillProfile:'✦ Perfil de jugador',pillGames:'◈ Juegos favoritos',pillCommunity:'◉ Comunidad gamer',welcomeBack:'BIENVENIDO DE NUEVO',usernamePlaceholder:'3–20 letras, números o _',bioPlaceholder:'Escribe una breve presentación...',statsComments:'Comentarios',statsReviews:'Reseñas de juegos',statsPosts:'Publicaciones',gateHeading:'Acceso de jugador',gateDesc:'Escribe tu nombre de usuario para entrar en Roblox Hub.',usernameLabel:'Nombre de usuario',continueBtn:'Entrar al sitio →',usernameSafe:'Tu nombre de usuario es público. No uses tu nombre real ni datos personales. El acceso sin contraseña solo puede recuperarse en el navegador donde se creó la cuenta.',profileSetupHeading:'Crea tu perfil de jugador',profileSetupDesc:'Elige un avatar, escribe una breve biografía y marca tus juegos favoritos.',avatarIce:'Hielo',avatarSpace:'Espacio',avatarDragon:'Dragón',avatarFox:'Zorro',avatarPixel:'Píxel',avatarGuardian:'Guardián',bioLabel:'Sobre mí',favoritesLabel:'Elige tus juegos favoritos',finishBtn:'Guardar y entrar',backBtn:'Volver',homeBack:'← Volver al inicio',editProfile:'Editar perfil',emptyBio:'Aún no hay biografía.',emptyFavorites:'No hay juegos favoritos seleccionados.',langTitle:'Elegir idioma'}
+  };
+
+  let token = '';
+  let profile = null;
+  let selectedAvatar = '🧊';
+  let editReturnToProfile = false;
+  let locale = 'fa';
+  try { token = localStorage.getItem('rhCommunityToken') || ''; } catch (_) {}
+
+  function setNotice(text, error=false) {
+    const node = $('entryNotice');
+    if (node) { node.textContent = text || ''; node.style.color = error ? '#ffc0c0' : '#dce5ef'; }
+  }
+  function apiHeaders() { return {'Content-Type':'application/json', ...(token ? {Authorization:'Bearer ' + token} : {})}; }
+  async function api(path, options={}) {
+    const response = await fetch(API + path, {...options, headers:{...apiHeaders(), ...(options.headers || {})}, cache:'no-store'});
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.message || data.error || 'درخواست انجام نشد.');
+    return data;
+  }
+  function saveToken() {
+    try { if (token) localStorage.setItem('rhCommunityToken', token); else localStorage.removeItem('rhCommunityToken'); } catch (_) {}
+    window.__hubAuthToken = token || null;
+  }
+  function translateNewUI(lang) {
+    locale = GAME_LABELS[lang] ? lang : 'fa';
+    document.querySelectorAll('[data-rh-i18n]').forEach(el => {
+      const key = el.getAttribute('data-rh-i18n');
+      if (GAME_LABELS[locale][key]) el.textContent = GAME_LABELS[locale][key];
+    });
+    document.querySelectorAll('[data-rh-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-rh-placeholder');
+      if (GAME_LABELS[locale][key]) el.placeholder = GAME_LABELS[locale][key];
+    });
+    document.documentElement.lang = locale;
+    document.documentElement.dir = locale === 'fa' ? 'rtl' : 'ltr';
+    $('languageLaunch')?.setAttribute('aria-label', GAME_LABELS[locale].langTitle);
+    $('backHomeFromProfile').textContent = GAME_LABELS[locale].homeBack;
+    $('editProfileFromPage').textContent = GAME_LABELS[locale].editProfile;
+    if ($('profilePageBio').dataset.empty === 'true') $('profilePageBio').textContent = GAME_LABELS[locale].emptyBio;
+  }
+  function setStage(stage) {
+    $('entryUsernameStage').hidden = stage !== 'username';
+    $('entryProfileStage').hidden = stage !== 'profile';
+    $('entryStepLabel').textContent = stage === 'username' ? 'PLAYER ACCESS / 01' : 'PLAYER PROFILE / 02';
+    setNotice('');
+    if (stage === 'username') $('entryUsername').focus();
+  }
+  function fillSetup(p) {
+    selectedAvatar = p?.avatar || '🧊';
+    $('entryBio').value = p?.bio || '';
+    const fav = new Set(Array.isArray(p?.favorites) ? p.favorites : []);
+    $('entryGameChoices').querySelectorAll('input[type=checkbox]').forEach(input => input.checked = fav.has(input.value));
+    $('entryAvatarChoices').querySelectorAll('[data-avatar]').forEach(button => button.classList.toggle('selected', button.dataset.avatar === selectedAvatar));
+  }
+  function updateLauncher(p) {
+    const avatar = AVATARS.has(p?.avatar) ? p.avatar : '🧊';
+    $('profileLauncherAvatar').textContent = avatar;
+    $('profilePageAvatar').textContent = avatar;
+  }
+  function updateProfilePage(p) {
+    if (!p) return;
+    $('profilePageName').textContent = p.username || 'Player';
+    $('profilePageHandle').textContent = '@' + (p.username || 'player');
+    const bio = p.bio || '';
+    $('profilePageBio').textContent = bio || GAME_LABELS[locale].emptyBio;
+    $('profilePageBio').dataset.empty = bio ? 'false' : 'true';
+    const favorites = Array.isArray(p.favorites) ? p.favorites : [];
+    const box = $('profilePageFavorites'); box.replaceChildren();
+    if (favorites.length) favorites.forEach(name => { const chip=document.createElement('span'); chip.className='profile-fav-chip'; chip.textContent=name; box.append(chip); });
+    else { const chip=document.createElement('span'); chip.className='profile-fav-chip'; chip.textContent=GAME_LABELS[locale].emptyFavorites; box.append(chip); }
+    updateLauncher(p);
+    window.__hubProfile = p;
+  }
+  function unlockSite() {
+    $('entryGate').hidden = true;
+    document.body.classList.remove('hub-entry-locked');
+    document.body.classList.add('hub-unlocked');
+    saveToken();
+    updateProfilePage(profile);
+    window.dispatchEvent(new Event('rh-auth-changed'));
+    if (typeof window.loadComments === 'function') window.loadComments();
+    if (typeof window.loadReviews === 'function') window.loadReviews();
+  }
+  async function showProfile() {
+    if (!profile) return;
+    updateProfilePage(profile);
+    document.body.classList.add('profile-mode');
+    $('profilePage').hidden = false;
+    window.scrollTo({top:0,behavior:'smooth'});
+    try {
+      const stats = await api('/stats');
+      $('profilePageComments').textContent = stats.commentCount ?? '۰';
+      $('profilePageReviews').textContent = stats.reviewCount ?? '۰';
+      $('profilePagePosts').textContent = stats.postCount ?? '۰';
+    } catch (_) {}
+  }
+  function showHome() {
+    document.body.classList.remove('profile-mode');
+    $('profilePage').hidden = true;
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  // Relocate the existing language selector out of the crowded navigation toolbar.
+  const languageSelect = $('languageSelect');
+  if (languageSelect) {
+    const oldWrap = languageSelect.parentElement;
+    const oldGlobe = oldWrap?.querySelector('span[aria-hidden="true"]');
+    oldGlobe?.remove();
+    const dock = document.createElement('div');
+    dock.id = 'languageDock';
+    dock.innerHTML = '<button type="button" class="language-launch" id="languageLaunch" aria-label="انتخاب زبان" title="انتخاب زبان">文</button><div class="language-popover"><strong data-rh-i18n="langTitle">انتخاب زبان</strong></div>';
+    dock.querySelector('.language-popover').append(languageSelect);
+    document.body.append(dock);
+    $('languageLaunch').addEventListener('click', () => dock.classList.toggle('open'));
+    document.addEventListener('click', e => { if (!dock.contains(e.target)) dock.classList.remove('open'); });
+    languageSelect.addEventListener('change', () => translateNewUI(languageSelect.value));
+    let savedLocale = 'fa';
+    try { savedLocale = localStorage.getItem('robloxHubLanguage') || 'fa'; } catch (_) {}
+    translateNewUI(languageSelect.value || savedLocale);
+  }
+  $('gateThemeSwitch').addEventListener('click', () => $('themeToggle')?.click());
+  $('entryAvatarChoices').addEventListener('click', e => {
+    const button = e.target.closest('[data-avatar]'); if (!button) return;
+    selectedAvatar = button.dataset.avatar;
+    $('entryAvatarChoices').querySelectorAll('[data-avatar]').forEach(el => el.classList.toggle('selected', el === button));
+  });
+  $('entryBackToUsername').addEventListener('click', () => setStage('username'));
+
+  $('entryUsernameForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const username = $('entryUsername').value.trim();
+    if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) { setNotice('نام کاربری باید ۳ تا ۲۰ حرف انگلیسی، عدد یا _ باشد.', true); return; }
+    $('entryContinue').disabled = true;
+    setNotice('در حال بررسی نام کاربری…');
+    try {
+      if (token) {
+        try {
+          const data = await api('/profile');
+          profile = data.profile;
+          if ((profile.username || '').toLowerCase() !== username.toLowerCase()) {
+            throw new Error('این نام کاربری با حساب ذخیره‌شده در این مرورگر مطابقت ندارد. برای ورود به حساب قبلی، همان نام کاربری را وارد کن.');
+          }
+          window.__hubProfile = profile;
+          let setupComplete = false;
+          try { setupComplete = localStorage.getItem('rhProfileSetupComplete') === profile.username; } catch (_) {}
+          if (!profile.bio && !(profile.favorites || []).length && !setupComplete) {
+            fillSetup(profile); setStage('profile'); setNotice('حساب پیدا شد؛ پروفایلت را تکمیل کن.');
+          } else {
+            unlockSite();
+          }
+        } catch (err) { throw err; }
+      } else {
+        const data = await api('/profile', {method:'POST', body:JSON.stringify({username,avatar:selectedAvatar})});
+        if (!data.token || !data.profile) throw new Error('پاسخ سرور معتبر نیست.');
+        token = data.token; profile = data.profile; saveToken();
+        window.__hubProfile = profile;
+        fillSetup(profile); setStage('profile'); setNotice('نام کاربری ثبت شد. حالا پروفایلت را تکمیل کن.');
+        window.dispatchEvent(new Event('rh-auth-changed'));
+      }
+    } catch (error) { setNotice(error.message, true); }
+    finally { $('entryContinue').disabled = false; }
+  });
+
+  $('entrySaveProfile').addEventListener('click', async () => {
+    if (!token) { setNotice('نشست ورود پیدا نشد؛ دوباره نام کاربری را وارد کن.', true); setStage('username'); return; }
+    const bio = $('entryBio').value.trim();
+    const favorites = [...$('entryGameChoices').querySelectorAll('input:checked')].map(el => el.value).slice(0,8);
+    $('entrySaveProfile').disabled = true; setNotice('در حال ذخیره پروفایل…');
+    try {
+      const data = await api('/profile', {method:'PUT',body:JSON.stringify({bio,favorites,avatar:selectedAvatar})});
+      profile = data.profile; window.__hubProfile = profile;
+      try { localStorage.setItem('rhProfileSetupComplete', profile.username); } catch (_) {}
+      updateProfilePage(profile);
+      window.dispatchEvent(new Event('rh-profile-updated'));
+      if (editReturnToProfile) {
+        editReturnToProfile = false;
+        $('entryGate').hidden = true;
+        document.body.classList.remove('hub-entry-locked');
+        document.body.classList.add('profile-mode');
+        $('profilePage').hidden = false;
+        await showProfile();
+      } else {
+        unlockSite();
+      }
+    } catch (error) { setNotice(error.message, true); }
+    finally { $('entrySaveProfile').disabled = false; }
+  });
+
+  $('profileLauncher').addEventListener('click', showProfile);
+  $('backHomeFromProfile').addEventListener('click', showHome);
+  $('editProfileFromPage').addEventListener('click', () => {
+    editReturnToProfile = true;
+    fillSetup(profile);
+    $('entryGate').hidden = false;
+    document.body.classList.add('hub-entry-locked');
+    setStage('profile');
+    setNotice('تغییرات پروفایل را ذخیره کن.');
+  });
+
+  // Always start with the username screen. An existing browser session is checked
+  // only after the player re-enters the same username.
+  document.body.classList.add('hub-entry-locked');
+  $('entryGate').hidden = false;
+  setStage('username');
+  if (token) {
+    api('/profile').then(data => { profile = data.profile; window.__hubProfile = profile; updateProfilePage(profile); })
+      .catch(() => { token=''; profile=null; saveToken(); });
+  }
 })();
 </script>
 
