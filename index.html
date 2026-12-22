@@ -1433,7 +1433,7 @@ body.arcade-mode .account-area,body.arcade-mode #contact{display:none!important}
 <style id="roblox-hub-premium-entry-styles">
 /* Removed: animated rotating border around the viewport. */
 
-/* The account is the first screen; the rest of the site is inaccessible until entry. */
+/* Optional account gate — only blocks when explicitly opened for signup/edit. */
 body.hub-entry-locked> :not(#entryGate):not(#languageDock){visibility:hidden!important;pointer-events:none!important}
 body.hub-entry-locked{overflow:hidden}
 #entryGate{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;overflow:auto;padding:28px 18px;
@@ -1484,6 +1484,21 @@ html[data-theme="light"] #languageDock .language-launch{background:linear-gradie
 html[data-theme="light"] #languageDock .language-popover{background:rgba(246,249,253,.97);border-color:#cbd5e1}html[data-theme="light"] #languageDock .language-popover strong{color:#29384b}html[data-theme="light"] #languageDock .language-popover select{background:white;color:#26364a;border-color:#cbd5e1}
 
 /* Circular profile launcher and a dedicated, isolated profile screen. */
+
+/* Minimal guest-friendly entry */
+#entryGate .entry-shell{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+#entryGate .entry-brand{display:none}
+#entryGate .entry-card{border-radius:18px;padding:28px 22px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+#entryGate .entry-card h2{font-size:1.35rem;margin:8px 0 6px}
+#entryGate .entry-desc{font-size:.88rem;opacity:.75;margin-bottom:16px}
+#entryGate .entry-primary{border-radius:12px;padding:12px 16px;font-weight:700}
+#entryGate .entry-secondary,#entryGate .entry-guest{width:100%;margin-top:10px;border:1px solid rgba(255,255,255,.12);background:transparent;color:rgba(230,238,248,.78);border-radius:12px;padding:11px 16px;font:inherit;cursor:pointer}
+#entryGate .entry-guest:hover,#entryGate .entry-secondary:hover{background:rgba(255,255,255,.06);color:#fff}
+#entryGate .entry-safe{font-size:.72rem;opacity:.55;margin-top:14px;line-height:1.7}
+#profileLauncher{width:52px;height:52px;left:18px;bottom:18px;padding:3px;background:linear-gradient(145deg,#1a2330,#0d141c)!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:0 8px 24px rgba(0,0,0,.4)!important}
+#profileLauncher .launcher-emoji{font-size:1.35rem;display:grid;place-items:center;width:100%;height:100%;border-radius:50%}
+body.hub-unlocked #profileLauncher{display:block}
+
 #profileLauncher{position:fixed;left:26px;bottom:26px;z-index:100009;width:60px;height:60px;border-radius:50%;padding:4px;border:1px solid rgba(235,242,250,.42);background:linear-gradient(145deg,#f3f6fa,#8593a5);box-shadow:0 12px 35px rgba(0,0,0,.42),0 0 28px rgba(230,238,248,.15);cursor:pointer;transition:transform .2s}
 #profileLauncher:hover{transform:translateY(-4px) scale(1.04)}#profileLauncher img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 body.hub-entry-locked #profileLauncher,body.profile-mode #profileLauncher{display:none!important}
@@ -2367,10 +2382,14 @@ html:not([data-theme="light"]) footer{background:#000!important;border-top-color
 
         <div id="authLoginStep" class="minimal-login">
           <label class="field" for="loginUsername">
-            <span class="minimal-login-title">نام کاربری انتخاب کنید</span>
+            <span class="minimal-login-title">ورود یا ساخت حساب</span>
             <input id="loginUsername" type="text" autocomplete="username" maxlength="20" placeholder="نام کاربری" dir="ltr" aria-label="نام کاربری">
           </label>
-          <button class="btn btn-primary account-submit" id="loginSubmit" type="button">ادامه</button>
+          <label class="field" for="loginPassword">
+            <span>رمز عبور</span>
+            <input id="loginPassword" type="password" autocomplete="current-password" maxlength="64" placeholder="حداقل ۴ کاراکتر" dir="ltr" aria-label="رمز عبور">
+          </label>
+          <button class="btn btn-primary account-submit" id="loginSubmit" type="button">ورود / ساخت حساب</button>
         </div>
 
         <div id="profileStep" hidden>
@@ -4436,26 +4455,46 @@ const gameCoverArt = {"Steal An Egg":"data:image/webp;base64,UklGRjqaAABXRUJQVlA
   }
 
   $('loginUsername')?.addEventListener('keydown', e => { if (e.key === 'Enter') $('loginSubmit')?.click(); });
+  $('loginPassword')?.addEventListener('keydown', e => { if (e.key === 'Enter') $('loginSubmit')?.click(); });
   $('loginSubmit')?.addEventListener('click', async () => {
     const username = ($('loginUsername')?.value || '').trim();
+    const password = ($('loginPassword')?.value || '').trim();
     if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
       message('نام کاربری باید ۳ تا ۲۰ حرف انگلیسی، عدد یا _ باشد.', true);
       return;
     }
+    if (password.length < 4 || password.length > 64) {
+      message('رمز عبور باید بین ۴ تا ۶۴ کاراکتر باشد.', true);
+      return;
+    }
     $('loginSubmit').disabled = true;
-    message('در حال ساخت حساب…');
+    message('در حال ورود…');
     try {
-      const data = await api('/profile', { method: 'POST', body: JSON.stringify({ username, avatar: chosenAvatar }) });
-      if (!data.token || !data.profile) throw new Error('پاسخ ساخت حساب معتبر نیست.');
+      let data = null;
+      let mode = 'login';
+      try {
+        data = await api('/login', { method: 'POST', body: JSON.stringify({ username, password }) });
+      } catch (loginErr) {
+        const loginMsg = String(loginErr.message || '');
+        if (loginMsg.includes('اشتباه') || loginMsg.includes('رمز ندارد')) {
+          throw loginErr;
+        }
+        mode = 'register';
+        data = await api('/profile', { method: 'POST', body: JSON.stringify({ username, password, avatar: chosenAvatar }) });
+      }
+      if (!data.token || !data.profile) throw new Error('پاسخ سرور معتبر نیست.');
       token = data.token;
       currentProfile = data.profile;
       persist();
       window.dispatchEvent(new Event('rh-auth-changed'));
       applyProfileUI(currentProfile);
       $('loginUsername').value = '';
+      if ($('loginPassword')) $('loginPassword').value = '';
       await loadProfile();
-      message('حساب ساخته شد و ورود خودکار فعال است.');
-    } catch (e) { message(e.message, true); }
+      message(mode === 'register' ? 'حساب ساخته شد و وارد شدی.' : 'ورود موفق. خوش اومدی!');
+    } catch (e) {
+      message(e.message || 'خطا', true);
+    }
     finally { $('loginSubmit').disabled = false; }
   });
 
@@ -4566,21 +4605,24 @@ const gameCoverArt = {"Steal An Egg":"data:image/webp;base64,UklGRjqaAABXRUJQVlA
   <div class="entry-shell">
     <div class="entry-brand">
       <div class="entry-logo"><span class="entry-logo-mark">▣</span><span>ROBLOX HUB<br><small style="font-weight:500;letter-spacing:0;color:#a6b2c1">PLAYER ACCESS SYSTEM</small></span></div>
-      <h1 id="entryTitle"><span data-rh-i18n="entryTitleA">اول وارد شو،</span><br><span data-rh-i18n="entryTitleB">بعد بازی را شروع کن.</span></h1>
-      <p data-rh-i18n="entryBrandDesc">برای ورود به دنیای Roblox Hub فقط نام کاربری خودت را وارد کن. بعد از آن می‌توانی آواتار، معرفی کوتاه و بازی‌های محبوبت را انتخاب کنی.</p>
+      <h1 id="entryTitle"><span data-rh-i18n="entryTitleA">حساب اختیاری است،</span><br><span data-rh-i18n="entryTitleB">سایت آزاد است.</span></h1>
+      <p data-rh-i18n="entryBrandDesc">ساخت حساب اختیاری است. بدون حساب هم می‌توانی مطالب را ببینی. برای پروفایل و ثبت دیدگاه، یک نام کاربری بساز.</p>
       <div class="entry-pills"><span data-rh-i18n="pillProfile">✦ پروفایل بازیکن</span><span data-rh-i18n="pillGames">◈ بازی‌های محبوب</span><span data-rh-i18n="pillCommunity">◉ جامعه گیمرها</span></div>
     </div>
     <div class="entry-card">
       <div class="entry-card-head"><span class="entry-step-label" id="entryStepLabel">PLAYER ACCESS / 01</span><button type="button" class="entry-theme" id="gateThemeSwitch" aria-label="تغییر پوسته">◐</button></div>
       <section class="entry-stage" id="entryUsernameStage">
         <div class="entry-step-label" data-rh-i18n="welcomeBack">WELCOME BACK</div>
-        <h2 data-rh-i18n="gateHeading">ورود به حساب بازیکن</h2>
-        <p class="entry-desc" data-rh-i18n="gateDesc">نام کاربری خود را وارد کن تا وارد Roblox Hub شوی.</p>
+        <h2 data-rh-i18n="gateHeading">ساخت حساب بازیکن</h2>
+        <p class="entry-desc" data-rh-i18n="gateDesc">نام کاربری انتخاب کن (اختیاری). بدون حساب هم می‌توانی سایت را ببینی.</p>
         <form id="entryUsernameForm">
           <div class="entry-field"><label for="entryUsername" data-rh-i18n="usernameLabel">نام کاربری</label><input id="entryUsername" name="username" type="text" autocomplete="username" maxlength="20" minlength="3" pattern="[A-Za-z0-9_]{3,20}" data-rh-placeholder="usernamePlaceholder" placeholder="۳ تا ۲۰ حرف انگلیسی، عدد یا _" dir="ltr" required></div>
-          <button class="entry-primary" id="entryContinue" type="submit" data-rh-i18n="continueBtn">ورود به سایت ←</button>
+          <div class="entry-field"><label for="entryPassword">رمز عبور</label><input id="entryPassword" name="password" type="password" autocomplete="current-password" maxlength="64" minlength="4" placeholder="حداقل ۴ کاراکتر" dir="ltr" required></div>
+          <p class="entry-safe" style="margin:0 0 12px">اگر حساب داری همان نام و رمز را بزن. اگر جدید هستی، نام و رمز تازه بساز.</p>
+          <button class="entry-primary" id="entryContinue" type="submit" data-rh-i18n="continueBtn">ورود / ساخت حساب ←</button>
         </form>
-        <p class="entry-safe" data-rh-i18n="usernameSafe">نام کاربری عمومی است. از نام واقعی یا اطلاعات شخصی استفاده نکن. ورود بدون رمز فقط در همین مرورگر قابل بازیابی است.</p>
+        <button class="entry-guest" id="entryGuestSkip" type="button">مشاهده بدون حساب ←</button>
+        <p class="entry-safe" data-rh-i18n="usernameSafe">نام کاربری عمومی است. از نام واقعی یا اطلاعات شخصی استفاده نکن. ورود بدون رمز فقط در همین مرورگر قابل بازیابی است. ساخت حساب اختیاری است.</p>
       </section>
       <section class="entry-stage" id="entryProfileStage" hidden>
         <div class="entry-step-label">PLAYER PROFILE / 02</div>
@@ -4606,7 +4648,8 @@ const gameCoverArt = {"Steal An Egg":"data:image/webp;base64,UklGRjqaAABXRUJQVlA
           <label class="entry-game"><input type="checkbox" value="Pet Simulator 99">Pet Simulator 99</label>
           <label class="entry-game"><input type="checkbox" value="Blade Ball">Blade Ball</label>
         </div>
-        <button class="entry-primary" id="entrySaveProfile" type="button" data-rh-i18n="finishBtn">ذخیره و ورود به سایت</button>
+        <button class="entry-primary" id="entrySaveProfile" type="button" data-rh-i18n="finishBtn">ذخیره و ادامه</button>
+        <button class="entry-secondary" id="entrySkipProfile" type="button">بعداً تکمیل می‌کنم ←</button>
         <button class="entry-secondary" id="entryBackToUsername" type="button" data-rh-i18n="backBtn">بازگشت</button>
       </section>
       <p class="entry-notice" id="entryNotice" role="status" aria-live="polite"></p>
@@ -4774,37 +4817,68 @@ const gameCoverArt = {"Steal An Egg":"data:image/webp;base64,UklGRjqaAABXRUJQVlA
     $('entryAvatarChoices').querySelectorAll('[data-avatar]').forEach(el => el.classList.toggle('selected', el === button));
   });
   $('entryBackToUsername').addEventListener('click', () => setStage('username'));
+  $('entrySkipProfile')?.addEventListener('click', () => {
+    if (!token || !profile) { setNotice('اول نام کاربری را ثبت کن.', true); setStage('username'); return; }
+    try { localStorage.setItem('rhProfileSetupComplete', profile.username); } catch (_) {}
+    unlockSite();
+  });
+
+  async function enterWithCredentials(username, password) {
+    // 1) If local token already matches this username, just restore session.
+    if (token) {
+      try {
+        const data = await api('/profile');
+        if ((data.profile?.username || '').toLowerCase() === username.toLowerCase()) {
+          profile = data.profile;
+          window.__hubProfile = profile;
+          return { mode: 'session', data };
+        }
+      } catch (_) {
+        token = ''; profile = null; saveToken();
+      }
+    }
+    // 2) Try login (existing account with password).
+    try {
+      const data = await api('/login', { method: 'POST', body: JSON.stringify({ username, password }) });
+      if (!data.token || !data.profile) throw new Error('پاسخ ورود معتبر نیست.');
+      return { mode: 'login', data };
+    } catch (loginErr) {
+      const loginMsg = String(loginErr.message || '');
+      // Wrong password for existing user → stop (do not create another account)
+      if (loginMsg.includes('اشتباه') || loginMsg.includes('رمز ندارد')) {
+        throw loginErr;
+      }
+      // 3) Register new account
+      const data = await api('/profile', {
+        method: 'POST',
+        body: JSON.stringify({ username, password, avatar: selectedAvatar })
+      });
+      if (!data.token || !data.profile) throw new Error('پاسخ سرور معتبر نیست.');
+      return { mode: 'register', data };
+    }
+  }
 
   $('entryUsernameForm').addEventListener('submit', async e => {
     e.preventDefault();
     const username = $('entryUsername').value.trim();
+    const password = ($('entryPassword')?.value || '').trim();
     if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) { setNotice('نام کاربری باید ۳ تا ۲۰ حرف انگلیسی، عدد یا _ باشد.', true); return; }
+    if (password.length < 4 || password.length > 64) { setNotice('رمز عبور باید بین ۴ تا ۶۴ کاراکتر باشد.', true); return; }
     $('entryContinue').disabled = true;
-    setNotice('در حال بررسی نام کاربری…');
+    setNotice('در حال ورود…');
     try {
-      if (token) {
-        try {
-          const data = await api('/profile');
-          profile = data.profile;
-          if ((profile.username || '').toLowerCase() !== username.toLowerCase()) {
-            throw new Error('این نام کاربری با حساب ذخیره‌شده در این مرورگر مطابقت ندارد. برای ورود به حساب قبلی، همان نام کاربری را وارد کن.');
-          }
-          window.__hubProfile = profile;
-          let setupComplete = false;
-          try { setupComplete = localStorage.getItem('rhProfileSetupComplete') === profile.username; } catch (_) {}
-          if (!profile.bio && !(profile.favorites || []).length && !setupComplete) {
-            fillSetup(profile); setStage('profile'); setNotice('حساب پیدا شد؛ پروفایلت را تکمیل کن.');
-          } else {
-            unlockSite();
-          }
-        } catch (err) { throw err; }
+      const { mode, data } = await enterWithCredentials(username, password);
+      token = data.token; profile = data.profile; saveToken();
+      window.__hubProfile = profile;
+      window.dispatchEvent(new Event('rh-auth-changed'));
+      let setupComplete = false;
+      try { setupComplete = localStorage.getItem('rhProfileSetupComplete') === profile.username; } catch (_) {}
+      if (mode === 'register' || (!profile.bio && !(profile.favorites || []).length && !setupComplete)) {
+        fillSetup(profile); setStage('profile');
+        setNotice(mode === 'register' ? 'حساب ساخته شد. پروفایلت را تکمیل کن یا بعداً.' : 'وارد شدی. در صورت نیاز پروفایل را تکمیل کن.');
       } else {
-        const data = await api('/profile', {method:'POST', body:JSON.stringify({username,avatar:selectedAvatar})});
-        if (!data.token || !data.profile) throw new Error('پاسخ سرور معتبر نیست.');
-        token = data.token; profile = data.profile; saveToken();
-        window.__hubProfile = profile;
-        fillSetup(profile); setStage('profile'); setNotice('نام کاربری ثبت شد. حالا پروفایلت را تکمیل کن.');
-        window.dispatchEvent(new Event('rh-auth-changed'));
+        unlockSite();
+        setNotice('ورود موفق. خوش اومدی ' + (profile.username || '') + '!');
       }
     } catch (error) { setNotice(error.message, true); }
     finally { $('entryContinue').disabled = false; }
@@ -4823,8 +4897,7 @@ const gameCoverArt = {"Steal An Egg":"data:image/webp;base64,UklGRjqaAABXRUJQVlA
       window.dispatchEvent(new Event('rh-profile-updated'));
       if (editReturnToProfile) {
         editReturnToProfile = false;
-        $('entryGate').hidden = true;
-        document.body.classList.remove('hub-entry-locked');
+        closeAccountGate();
         document.body.classList.add('profile-mode');
         $('profilePage').hidden = false;
         await showProfile();
@@ -4835,25 +4908,53 @@ const gameCoverArt = {"Steal An Egg":"data:image/webp;base64,UklGRjqaAABXRUJQVlA
     finally { $('entrySaveProfile').disabled = false; }
   });
 
-  $('profileLauncher').addEventListener('click', showProfile);
-  $('backHomeFromProfile').addEventListener('click', showHome);
-  $('editProfileFromPage').addEventListener('click', () => {
-    editReturnToProfile = true;
-    fillSetup(profile);
+  function openAccountGate(stage='username', notice='') {
     $('entryGate').hidden = false;
     document.body.classList.add('hub-entry-locked');
-    setStage('profile');
-    setNotice('تغییرات پروفایل را ذخیره کن.');
+    setStage(stage);
+    if (notice) setNotice(notice);
+  }
+  function closeAccountGate() {
+    $('entryGate').hidden = true;
+    document.body.classList.remove('hub-entry-locked');
+    document.body.classList.add('hub-unlocked');
+  }
+
+  $('entryGuestSkip')?.addEventListener('click', () => {
+    closeAccountGate();
+    setNotice('');
   });
 
-  // Always start with the username screen. An existing browser session is checked
-  // only after the player re-enters the same username.
-  document.body.classList.add('hub-entry-locked');
-  $('entryGate').hidden = false;
-  setStage('username');
+  $('profileLauncher').addEventListener('click', () => {
+    if (profile && token) {
+      showProfile();
+    } else {
+      openAccountGate('username', 'برای پروفایل و ثبت دیدگاه یک نام کاربری بساز (اختیاری).');
+    }
+  });
+  $('backHomeFromProfile').addEventListener('click', showHome);
+  $('editProfileFromPage').addEventListener('click', () => {
+    if (!profile) { openAccountGate('username'); return; }
+    editReturnToProfile = true;
+    fillSetup(profile);
+    openAccountGate('profile', 'تغییرات پروفایل را ذخیره کن.');
+  });
+
+  // Site is open for everyone. Account is optional via the floating icon.
+  document.body.classList.remove('hub-entry-locked');
+  document.body.classList.add('hub-unlocked');
+  $('entryGate').hidden = true;
   if (token) {
-    api('/profile').then(data => { profile = data.profile; window.__hubProfile = profile; updateProfilePage(profile); })
-      .catch(() => { token=''; profile=null; saveToken(); });
+    api('/profile').then(data => {
+      profile = data.profile;
+      window.__hubProfile = profile;
+      updateProfilePage(profile);
+      unlockSite();
+    }).catch(() => {
+      token = '';
+      profile = null;
+      saveToken();
+    });
   }
 })();
 </script>
