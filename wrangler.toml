@@ -1,0 +1,8 @@
+name = "blox-fruits-api"
+main = "worker.js"
+compatibility_date = "2026-12-30"
+
+[[d1_databases]]
+binding = "BF_DB"
+database_name = "blox-fruits-db"
+database_id = "PASTE_YOUR_D1_DATABASE_ID_HERE"
