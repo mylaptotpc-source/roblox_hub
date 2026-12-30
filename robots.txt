@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mylaptotpc-source.github.io/roblox_hub/sitemap.xml
